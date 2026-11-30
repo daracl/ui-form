@@ -55,6 +55,25 @@ The npm override unifies core at 0.0.12 because the current toast and datetimepi
 Type checks, blank checks, own-property checks, deep merges, HTML escaping, template-to-element conversion and CSS class whitespace normalization delegate to core. `replaceXss` and `unReplace` alias core's `xss` and `unXss`; form-specific field-name transformations stay here. `isEmpty` still means null/undefined only; numeric checks preserve existing coercion. Merge returns a new object and follows core array merging rules while excluding prototype pollution keys.
 
 
+## npm 자동 배포
+
+`.github/workflows/publish-npm.yml`은 `main`에 push할 때 직전 커밋과 `package.json`의 버전을 비교합니다. 버전이 변경된 경우에만 `npm ci`, `npm run verify`, Chromium 브라우저 테스트를 실행하고, 모두 통과하면 `@daracl/form`을 public으로 배포합니다. 최초 커밋이나 버전 변경이 없는 커밋은 배포하지 않습니다. 버전은 자동으로 올리지 않습니다.
+
+기본 인증은 토큰이 필요 없는 npm Trusted Publishing(OIDC)입니다. npm의 `@daracl/form` 패키지 Settings → Trusted Publisher에서 GitHub Actions를 선택하고 다음 값을 등록합니다.
+
+| 항목 | 값 |
+| --- | --- |
+| Organization or user | `daracl` |
+| Repository | `ui-form` |
+| Workflow filename | `publish-npm.yml` |
+| Environment name | 비워 둠 |
+
+Allowed actions 설정이 표시되면 `npm publish` 직접 배포를 허용합니다. 자세한 설정은 [npm Trusted Publishing 공식 문서](https://docs.npmjs.com/trusted-publishers/)를 참고하세요.
+
+토큰 인증을 사용하려면 GitHub 저장소 Settings → Secrets and variables → Actions에서 repository variable `NPM_AUTH_MODE`를 `token`으로 설정하고, `@daracl/form` 배포 권한을 가진 npm 토큰을 repository secret `NPM_TOKEN`에 등록합니다. OIDC를 사용하려면 `NPM_AUTH_MODE`를 삭제하거나 `oidc`로 설정합니다.
+
+배포할 때는 `npm version patch --no-git-tag-version` 등으로 버전을 올린 뒤 `package.json`과 `package-lock.json`을 함께 커밋하여 `main`에 push합니다. npm에 이미 배포한 버전은 다시 배포할 수 없습니다. 배포 실패 후 재시도는 GitHub Actions의 해당 실행에서 Re-run jobs를 사용합니다.
+
 # 사용방법
 ```
 const form = new DaraForm("#loginForm", {
