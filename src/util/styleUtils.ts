@@ -15,7 +15,7 @@ import { resolveClassName } from "@daracl/core/utils";
 
 export function resolveFieldStyle(formOptions: FormOptions, field: FormField, beforeField?: FormField | null, isLabelHide?: boolean): FieldStyle {
   const fieldStyle = {
-    rowStyleClass: orientationClassName(field.orientation ?? "horizontal"),
+    rowStyleClass: orientationClassName(field.orientation ?? "vertical"),
     fieldClass: "",
     fieldStyle: "",
     labelClass: "",

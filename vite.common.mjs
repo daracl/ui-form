@@ -20,7 +20,7 @@ export const commonConfig = {
   css: { preprocessorOptions: { scss: { api: 'modern' } } },
   define: { APP_VERSION: JSON.stringify(pkg.version) },
   server: {
-    host: '127.0.0.1', port: 5501, open: '/uitest/index.html',
+    host: '127.0.0.1', port: 5501, open: '/uitest/examples.html',
     fs: { strict: true, allow: [root] },
   },
   preview: { host: '127.0.0.1' },
