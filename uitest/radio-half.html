@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dara Form - 라디오 필드 50:50 배치</title>
+    <link rel="stylesheet" href="./examples.css" />
+    <script type="module" src="./examples.js"></script>
+    <style>
+      .example-content pre {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .actions {
+        margin: 24px 0;
+      }
+
+      @media (max-width: 700px) {
+        #formArea .df-row.df-equal-child-width {
+          flex-direction: column;
+        }
+
+        #formArea .df-row.df-equal-child-width > .df-form-group {
+          flex: 0 0 auto;
+          width: 100%;
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="example-shell example-content">
+      <h2>라디오 필드 두 개를 반반씩 배치</h2>
+      <p>가로 그룹의 기본 동작으로 배송 방법과 수령 방법을 같은 너비로 배치합니다.</p>
+      <form id="formArea"></form>
+      <div class="actions">
+        <button type="button" id="getValue">선택 값 확인</button>
+        <button type="button" id="reset">초기화</button>
+      </div>
+      <pre id="result" aria-live="polite">라디오 옵션을 선택해 보세요.</pre>
+      <h2>설정 예시</h2>
+      <pre>{
+  name: "radioLayout",
+  label: "",
+  renderType: "group",
+  orientation: "horizontal",
+  style: { labelHide: true },
+  children: [
+    {
+      name: "delivery",
+      label: "배송 방법",
+      renderType: "radio",
+      style: { labelWidth: "100px" },
+      listItem: { list: [
+        { label: "일반", value: "standard", selected: true },
+        { label: "빠른", value: "express" }
+      ] }
+    },
+    {
+      name: "pickup",
+      label: "수령 방법",
+      renderType: "radio",
+      style: { labelWidth: "100px" },
+      listItem: { list: [
+        { label: "방문", value: "visit", selected: true },
+        { label: "택배", value: "courier" }
+      ] }
+    }
+  ]
+}</pre>
+    </main>
+    <script type="module">
+      import "@daracl/ui-style/theme-vars.css";
+      import { DaraForm } from "/src/index.ts";
+
+      const formBuilder = DaraForm.create(document.getElementById("formArea"), {
+        autoFocus: false,
+        fields: [
+          {
+            name: "radioLayout",
+            label: "",
+            renderType: "group",
+            orientation: "horizontal",
+            style: { labelHide: true },
+            children: [
+              {
+                name: "delivery",
+                label: "배송 방법",
+                renderType: "radio",
+                style: { labelWidth: "100px" },
+                listItem: {
+                  list: [
+                    { label: "일반", value: "standard", selected: true },
+                    { label: "빠른", value: "express" },
+                  ],
+                },
+              },
+              {
+                name: "pickup",
+                label: "수령 방법",
+                renderType: "radio",
+                style: { labelWidth: "100px" },
+                listItem: {
+                  list: [
+                    { label: "방문", value: "visit", selected: true },
+                    { label: "택배", value: "courier" },
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      });
+      window.formBuilder = formBuilder;
+
+      const result = document.getElementById("result");
+      document.getElementById("getValue").addEventListener("click", () => {
+        result.textContent = JSON.stringify(formBuilder.getValue(), null, 2);
+      });
+      document.getElementById("reset").addEventListener("click", () => {
+        formBuilder.resetForm();
+        result.textContent = JSON.stringify(formBuilder.getValue(), null, 2);
+      });
+    </script>
+  </body>
+</html>

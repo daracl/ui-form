@@ -10,6 +10,8 @@ const fields: FormField[] = [
 const options: FormOptions = { fields };
 const alignedField: FormField = { name: "aligned", label: "Aligned", labelAlign: "center left" };
 void alignedField;
+const equalGroup: FormField = { name: "equal", label: "Equal", renderType: "group", orientation: "horizontal", style: { equalChildWidth: true } };
+void equalGroup;
 
 function useForm(form: DaraForm) {
   const values: Record<string, unknown> = form.getValue();

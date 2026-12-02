@@ -59,6 +59,50 @@ test('renderer label default applies to a child field', async ({ page }) => {
   expect(result).toBe('flex-start');
 });
 
+test('horizontal children share remaining space by default and preserve explicit widths', async ({ page }) => {
+  const result = await page.evaluate(() => {
+    const form = window.DaraForm.create(document.querySelector('#form'), { autoFocus: false, fields: [
+      { name: 'two', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true }, children: [
+        { name: 'twoA', label: 'A' }, { name: 'twoB', label: 'B' },
+      ] },
+      { name: 'three', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true }, children: [
+        { name: 'threeA', label: 'A' }, { name: 'threeB', label: 'B' }, { name: 'threeC', label: 'C' },
+      ] },
+      { name: 'mixed', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true, equalChildWidth: true }, children: [
+        { name: 'pixels', label: 'Pixels', style: { width: '120px' } },
+        { name: 'columns', label: 'Columns', style: { width: 3 } },
+        { name: 'flexA', label: 'A' }, { name: 'flexB', label: 'B' },
+      ] },
+      { name: 'legacy', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true, equalChildWidth: false }, children: [
+        { name: 'legacyA', label: 'A' }, { name: 'legacyB', label: 'B' },
+      ] },
+    ] });
+    const bounds = name => {
+      const row = document.getElementById(form.getField(name).$key).querySelector('.df-equal-child-width');
+      return { width: row.getBoundingClientRect().width, children: [...row.children].map(child => {
+        const rect = child.getBoundingClientRect();
+        return { width: rect.width, y: rect.y };
+      }) };
+    };
+    const two = bounds('two');
+    const three = bounds('three');
+    const mixed = bounds('mixed');
+    form.getField('threeB').$instance.hide();
+    const legacy = document.getElementById(form.getField('legacy').$key).querySelector('.df-row.df-horizontal');
+    return { two, three, mixed, threeAfterHide: bounds('three'), legacyUsesEqualWidth: legacy.classList.contains('df-equal-child-width') };
+  });
+  expect(result.two.children[0].width).toBeCloseTo(result.two.children[1].width, 0);
+  expect(result.two.children[0].y).toBeCloseTo(result.two.children[1].y, 0);
+  expect(result.three.children[0].width).toBeCloseTo(result.three.children[1].width, 0);
+  expect(result.three.children[1].width).toBeCloseTo(result.three.children[2].width, 0);
+  expect(result.mixed.children[0].width).toBeCloseTo(120, 0);
+  expect(result.mixed.children[1].width).toBeCloseTo(result.mixed.width / 4, 0);
+  expect(result.mixed.children[2].width).toBeCloseTo(result.mixed.children[3].width, 0);
+  expect(result.threeAfterHide.children[0].width).toBeGreaterThan(result.three.children[0].width);
+  expect(result.threeAfterHide.children[0].width).toBeCloseTo(result.threeAfterHide.children[2].width, 0);
+  expect(result.legacyUsesEqualWidth).toBe(false);
+});
+
 test('view mode locks choice and action controls and restores their disabled state', async ({ page }) => {
   const result = await page.evaluate(() => {
     const form = window.DaraForm.create(document.querySelector('#form'), { fields: [

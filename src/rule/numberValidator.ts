@@ -19,9 +19,13 @@ export const numberValidator = (value: string, field: FormField): ValidResult | 
   const result: ValidResult = { name: field.name, constraint: [] };
   const numValue = Number(value);
 
-  if (field.required && utils.isBlank(value)) {
-    result.constraint.push(RULES.REQUIRED);
-    return result;
+  if (utils.isBlank(value)) {
+    if (field.required) {
+      result.constraint.push(RULES.REQUIRED);
+      return result;
+    }
+    // 필수가 아닌 필드는 빈 값을 허용한다(숫자 형식 · 범위 검사를 하지 않는다)
+    return true;
   }
 
   if (!utils.isNumber(value)) {

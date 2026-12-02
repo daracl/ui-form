@@ -36,6 +36,26 @@
           margin-left: 10px !important;
         }
       }
+
+      &.df-equal-child-width {
+        column-gap: 10px;
+
+        > .df-form-group {
+          & + .df-form-group {
+            margin-left: 0 !important;
+          }
+
+          &.df-child-flex-width {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: none;
+          }
+
+          &.df-child-fixed-width {
+            flex-shrink: 0;
+          }
+        }
+      }
     }
 
     @include rowFlex();

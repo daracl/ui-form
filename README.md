@@ -31,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Open the address printed by Vite at `/uitest/index.html`. `npm start` starts the same server.
+Open the address printed by Vite at `/uitest/index.html` to search and preview examples. The original form example is at `/uitest/basic.html`. `npm start` starts the same server.
 
 - `npm run typecheck`: TypeScript checks
 - `npm test`: shared utility regression tests
@@ -151,6 +151,22 @@ type: {
 ```
 
 # Field Option
+
+## 가로 그룹의 자식 너비
+
+`orientation: "horizontal"`인 그룹에서는 기본적으로 `style.width`가 없는 자식들이 남은 공간을 같은 너비로 나눕니다. `style.width`가 있는 자식은 지정한 너비를 유지하며, 자식 사이에는 10px 간격이 적용됩니다. 기존 가로 배치를 사용하려면 부모 그룹에 `style.equalChildWidth: false`를 지정합니다.
+
+```js
+{
+  renderType: "group",
+  orientation: "horizontal",
+  children: [
+    { name: "fixed", label: "고정", style: { width: "200px" } },
+    { name: "first", label: "자동 1" },
+    { name: "second", label: "자동 2" }
+  ]
+}
+```
 
 ## 파일 필드 값과 옵션
 

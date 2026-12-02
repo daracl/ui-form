@@ -83,6 +83,8 @@ export interface FormField {
   labelAlign?: LabelAlign; // 'center left'
   style?: {
     width?: string | number;
+    /** Share remaining space equally among children without style.width when orientation is horizontal. Defaults to true. */
+    equalChildWidth?: boolean;
     labelHide?: boolean;
     labelWidth?: string | number;
     customClass?: string;

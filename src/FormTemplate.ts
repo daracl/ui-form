@@ -105,6 +105,8 @@ export default class FormTemplate {
 
     const rowElement = document.createElement("div");
     rowElement.classList.add("df-row", parentFieldStyle.rowStyleClass ?? "");
+    const equalChildWidth = field.orientation === "horizontal" && field.style?.equalChildWidth !== false;
+    if (equalChildWidth) rowElement.classList.add("df-equal-child-width");
 
     let idx = 0;
 
@@ -139,7 +141,8 @@ export default class FormTemplate {
         labelTemplate = `<span class="df-label ${utils.escapeHtml(childFieldStyle.labelClass)} ${utils.escapeHtml(childFieldStyle.labelAlignClass)}" title="${childField.label ?? ""}" style="${utils.escapeHtml(childFieldStyle.labelStyle)}">${this.getLabelTemplate(childField)}</span>`;
       }
 
-      const groupElement = utils.templateToElement(`<div class="df-form-group ${utils.escapeHtml(childFieldStyle.fieldClass)}" style="${utils.escapeHtml(childFieldStyle.fieldStyle)}" id="${childField.$key}">
+      const widthClass = equalChildWidth ? (childField.style?.width ? "df-child-fixed-width" : "df-child-flex-width") : "";
+      const groupElement = utils.templateToElement(`<div class="df-form-group ${utils.escapeHtml(childFieldStyle.fieldClass)} ${widthClass}" style="${utils.escapeHtml(childFieldStyle.fieldStyle)}" id="${childField.$key}">
         ${labelTemplate}
         <span class="df-field-container ${utils.escapeHtml(childFieldStyle.valueClass)} ${childField.required ? "required" : ""}" style="${utils.escapeHtml(childFieldStyle.valueStyle)}"></span>
       </div>`);
