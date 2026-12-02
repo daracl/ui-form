@@ -1,5 +1,5 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { stringValidator } from "@/rule/stringValidator";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { DaraForm } from "@/DaraForm";
@@ -8,7 +8,7 @@ import { DateTimePicker } from "@daracl/datetimepicker";
 
 import * as utils from "@/util/utils";
 
-export default class DateRender extends Render {
+export default class DateRenderer extends Renderer {
   private element: HTMLInputElement;
   private dateObj: any;
 
@@ -57,7 +57,7 @@ export default class DateRender extends Render {
     <div class="df-field">
       <input type="text" name="${field.$xssName}" class="df-form-field df-text df-help-icon" autocomplete="off" readonly/>
      </div>
-     ${Render.getDescriptionTemplate(field)}
+     ${Renderer.getDescriptionTemplate(field)}
      <div class="df-help-message"></div>
      `;
 

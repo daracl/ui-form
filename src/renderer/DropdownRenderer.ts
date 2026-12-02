@@ -1,5 +1,5 @@
 import { FormField, ValuesInfo } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { ValidResult } from "@t/ValidResult";
 import { RULES } from "@/constants";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
@@ -8,7 +8,7 @@ import { DaraForm } from "@/DaraForm";
 import * as utils from "@/util/utils";
 import Language from "@/util/Language";
 
-export default class DropdownRender extends Render {
+export default class DropdownRenderer extends Renderer {
   private element: HTMLSelectElement;
   private defaultSelected;
 
@@ -21,7 +21,7 @@ export default class DropdownRender extends Render {
       initDefaultValue = field.defaultValue;
     }
 
-    const valueKey = DropdownRender.valuesValueKey(field);
+    const valueKey = DropdownRenderer.valuesValueKey(field);
     let initDefaultValueFlag = false;
     this.field.listItem?.list?.forEach((item) => {
       let itemValue = item[valueKey];
@@ -62,7 +62,7 @@ export default class DropdownRender extends Render {
     let template = ` <div class="df-field"><select name="${field.$xssName}" class="df-form-field df-dropdown">
           ${this.dropdownValuesTemplate(field)}
           </select> <i class="df-help-icon"></i></div>
-                ${Render.getDescriptionTemplate(field)}
+                ${Renderer.getDescriptionTemplate(field)}
       <div class="df-help-message"></div>
     `;
     fieldContainerElement.innerHTML = template;
@@ -128,8 +128,8 @@ export default class DropdownRender extends Render {
   }
 
   public dropdownValuesTemplate(field: FormField) {
-    const labelKey = Render.valuesLabelKey(field);
-    const valueKey = Render.valuesValueKey(field);
+    const labelKey = Renderer.valuesLabelKey(field);
+    const valueKey = Renderer.valuesValueKey(field);
     let template = "";
 
     if (field.rendererOptions?.disableDefaultOption !== true) {
@@ -140,7 +140,7 @@ export default class DropdownRender extends Render {
       if (utils.isUndefined(val[valueKey]) && val.label) {
         template += `<option value="${utils.escapeHtml(val.value || "")}" ${attr}>${utils.escapeHtml(val.label)}</option>`;
       } else {
-        template += `<option value="${utils.escapeHtml(val[valueKey])}" ${attr}>${utils.escapeHtml(Render.valuesLabelValue(labelKey, val))}</option>`;
+        template += `<option value="${utils.escapeHtml(val[valueKey])}" ${attr}>${utils.escapeHtml(Renderer.valuesLabelValue(labelKey, val))}</option>`;
       }
     });
 

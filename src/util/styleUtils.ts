@@ -45,7 +45,7 @@ export function resolveFieldStyle(formOptions: FormOptions, field: FormField, be
   fieldStyle.tabAlignClass = "df-tab-al-" + (["right", "center"].includes(field.style?.tabAlign ?? "") ? field.style?.tabAlign : "left");
 
   const labelWidth = field.style?.labelWidth || defaultLabelWidth;
-  fieldStyle.labelAlignClass = positionArr[1];
+  fieldStyle.labelAlignClass = resolveLabelAlignClass(field.labelAlign ?? "center left");
 
   if (!isLabelHide && labelWidth && !["top", "bottom"].includes(positionArr[0])) {
     if (isNumber(labelWidth)) {
@@ -78,6 +78,13 @@ export function resolveFieldStyle(formOptions: FormOptions, field: FormField, be
   fieldStyle.valueClass = resolveClassName(fieldStyle.valueClass).join(" ");
 
   return fieldStyle;
+}
+
+export function resolveLabelAlignClass(labelAlign: string): string {
+  const [verticalAlign, horizontalAlign] = labelAlign.trim().split(/\s+/);
+  const vertical = ["top", "center", "bottom"].includes(verticalAlign) ? verticalAlign : "center";
+  const horizontal = ["left", "center", "right"].includes(horizontalAlign) ? horizontalAlign : "left";
+  return `df-label-v-${vertical} df-label-h-${horizontal}`;
 }
 
 export function orientationClassName(orientation: string): string {

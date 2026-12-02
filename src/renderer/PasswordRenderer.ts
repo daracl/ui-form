@@ -1,15 +1,16 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { stringValidator } from "@/rule/stringValidator";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { inputEvent } from "@/event/renderEvents";
 import { DaraForm } from "@/DaraForm";
 
-export default class TextRender extends Render {
+export default class PasswordRenderer extends Renderer {
   private element: HTMLInputElement;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
     super(daraForm, field, rowElement);
+
     this.mounted();
     this.setDefaultOption();
     this.setDefaultInfo();
@@ -25,12 +26,12 @@ export default class TextRender extends Render {
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
     fieldContainerElement.innerHTML = `
-      <div class="df-field">
-       <input type="text" name="${field.$xssName}" class="df-form-field df-text df-help-icon" />
-      </div>
-      ${Render.getDescriptionTemplate(field)}
-      <div class="df-help-message"></div>
-      `;
+        <div class="df-field">
+            <input type="password" name="${field.$xssName}" class="df-form-field df-password df-help-icon" autocomplete="off" />
+        </div>
+        ${Renderer.getDescriptionTemplate(field)}
+        <div class="df-help-message"></div>
+    `;
 
     this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLInputElement;
   }
@@ -54,7 +55,7 @@ export default class TextRender extends Render {
     resetRowElementStyleClass(this.rowElement);
   }
 
-  getElement(): HTMLInputElement {
+  getElement(): HTMLElement {
     return this.element;
   }
 

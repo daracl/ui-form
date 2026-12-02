@@ -1,15 +1,15 @@
 import { FormField } from "@t/FormField";
-import { Render } from "@/renderer/Render";
+import { Renderer } from "@/renderer/Renderer";
 import * as utils from "@/util/utils";
 
-export const inputEvent = (field: FormField, element: Element, renderInfo: Render) => {
+export const inputEvent = (field: FormField, element: Element, renderInfo: Renderer) => {
   element.addEventListener("input", (e: Event) => {
     customChangeEventCall(field, e, renderInfo, renderInfo.getValue());
     renderInfo.valid();
   });
 };
 
-export const numberInputEvent = (field: FormField, element: HTMLInputElement, renderInfo: Render) => {
+export const numberInputEvent = (field: FormField, element: HTMLInputElement, renderInfo: Renderer) => {
   element.addEventListener("keyup", (e: any) => {
     const val = e.target.value;
 
@@ -29,13 +29,13 @@ export const numberInputEvent = (field: FormField, element: HTMLInputElement, re
     */
 };
 
-export const dropdownChangeEvent = (field: FormField, element: Element, renderInfo: Render) => {
+export const dropdownChangeEvent = (field: FormField, element: Element, renderInfo: Renderer) => {
   element.addEventListener("change", (e: any) => {
     customChangeEventCall(field, e, renderInfo, renderInfo.getValue());
     renderInfo.valid();
   });
 };
 
-export const customChangeEventCall = (field: FormField, e: Event, renderInfo: Render, value: any) => {
+export const customChangeEventCall = (field: FormField, e: Event, renderInfo: Renderer, value: any) => {
   renderInfo.changeEventCall(field, e, renderInfo, value);
 };

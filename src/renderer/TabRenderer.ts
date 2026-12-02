@@ -1,5 +1,5 @@
 import { FieldStyle, FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { invalidMessage } from "@/util/validUtils";
 import { stringValidator } from "@/rule/stringValidator";
 import { DaraForm } from "@/DaraForm";
@@ -8,7 +8,7 @@ import { resolveFieldStyle } from "@/util/styleUtils";
 import { FormOptions } from "@t/FormOptions";
 import * as utils from "@/util/utils";
 
-export default class TabRender extends Render {
+export default class TabRenderer extends Renderer {
   private customFunction;
   private tabContainerElement: HTMLElement;
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -68,7 +68,7 @@ export default class TabRender extends Render {
     }
   }
 
-  static isDataRender(): boolean {
+  static isDataRenderer(): boolean {
     return false;
   }
 
@@ -117,7 +117,7 @@ export default class TabRender extends Render {
 
         let tabTemplate = `<span class="df-tab-item ${firstFlag ? "active" : ""}" data-tab-id="${id}"><a href="javascript:;">${childField.label}</a></span>`;
 
-        let tabBodyTemplate = `<div class="df-tab-panel ${firstFlag ? "active" : ""}" tab-panel-id="${id}">${Render.getDescriptionTemplate(childField)}
+        let tabBodyTemplate = `<div class="df-tab-panel ${firstFlag ? "active" : ""}" tab-panel-id="${id}">${Renderer.getDescriptionTemplate(childField)}
           <div class="df-tab-group"></div>
         </div>`;
 

@@ -1,5 +1,5 @@
 import { FormField, ValuesInfo } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { ValidResult } from "@t/ValidResult";
 import { OrientationMap, RULES } from "@/constants";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
@@ -8,7 +8,7 @@ import { DaraForm } from "@/DaraForm";
 import * as utils from "@/util/utils";
 import { orientationClassName } from "@/util/styleUtils";
 
-export default class RadioRender extends Render {
+export default class RadioRenderer extends Renderer {
   private defaultCheckValue;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -20,7 +20,7 @@ export default class RadioRender extends Render {
       initDefaultValue = field.defaultValue;
     }
 
-    const valueKey = RadioRender.valuesValueKey(field);
+    const valueKey = RadioRenderer.valuesValueKey(field);
     let initDefaultValueFlag = false;
     this.field.listItem?.list?.forEach((item) => {
       let itemValue = item[valueKey];
@@ -74,8 +74,8 @@ export default class RadioRender extends Render {
     const templates: string[] = [];
     const fieldName = field.$xssName;
 
-    const labelKey = Render.valuesLabelKey(field);
-    const valueKey = Render.valuesValueKey(field);
+    const labelKey = Renderer.valuesLabelKey(field);
+    const valueKey = Renderer.valuesValueKey(field);
 
     templates.push(`<div class="df-field"><div class="df-field-group">`);
 
@@ -86,14 +86,14 @@ export default class RadioRender extends Render {
         `<span class="df-field-item ${orientationClassName(field.orientation ?? OrientationMap.horizontal)}">
         <label>
             <input type="radio" name="${fieldName}" value="${utils.escapeHtml(radioVal)}" class="df-form-field df-radio" ${val.selected ? "checked" : ""} ${val.disabled ? "disabled" : ""}/>
-            ${utils.escapeHtml(Render.valuesLabelValue(labelKey, val))}
+            ${utils.escapeHtml(Renderer.valuesLabelValue(labelKey, val))}
         </label>
         </span>
                 `
       );
     });
     templates.push(`<i class="df-form-icon df-help-icon"></i></div></div>
-        ${Render.getDescriptionTemplate(field)}
+        ${Renderer.getDescriptionTemplate(field)}
      <div class="df-help-message"></div>
     `);
 

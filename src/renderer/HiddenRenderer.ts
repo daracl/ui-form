@@ -1,8 +1,8 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { DaraForm } from "@/DaraForm";
 
-export default class HiddenRender extends Render {
+export default class HiddenRenderer extends Renderer {
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
     super(daraForm, field, rowElement);
     this.field.$value = field.defaultValue ?? "";

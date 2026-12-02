@@ -5,7 +5,24 @@
     vertical-align: top;
     padding-right: var(--df-field-padding-right);
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    justify-content: flex-start;
+
+    &.df-label-v-top {
+      align-items: flex-start;
+    }
+
+    &.df-label-v-bottom {
+      align-items: flex-end;
+    }
+
+    &.df-label-h-center {
+      justify-content: center;
+    }
+
+    &.df-label-h-right {
+      justify-content: flex-end;
+    }
 
     .required {
       color: themes.themed(error-color);

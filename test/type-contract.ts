@@ -8,6 +8,8 @@ const fields: FormField[] = [
 ];
 
 const options: FormOptions = { fields };
+const alignedField: FormField = { name: "aligned", label: "Aligned", labelAlign: "center left" };
+void alignedField;
 
 function useForm(form: DaraForm) {
   const values: Record<string, unknown> = form.getValue();

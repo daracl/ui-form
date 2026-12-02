@@ -3,7 +3,7 @@ import { ValidResult } from "@t/ValidResult";
 import { DaraForm } from "@/DaraForm";
 import * as utils from "@/util/utils";
 
-export abstract class Render {
+export abstract class Renderer {
   protected daraForm;
   protected rowElement;
   protected field;
@@ -42,7 +42,7 @@ export abstract class Render {
     this.rowElement.querySelector(".df-field-container")?.append(element);
   }
 
-  static isDataRender(): boolean {
+  static isDataRenderer(): boolean {
     return true;
   }
 
@@ -52,6 +52,10 @@ export abstract class Render {
 
   public getForm(): DaraForm {
     return this.daraForm;
+  }
+
+  public getLabelAlign() {
+    return "center left";
   }
 
   public abstract mounted(): void;
@@ -71,7 +75,7 @@ export abstract class Render {
     return field.description ? `<div class="df-description ${classNames}" ${style}>${utils.escapeHtml(field.description)}</div>` : "";
   }
 
-  public changeEventCall(field: FormField, e: Event | null, rederInfo: Render, fieldValue: any): boolean | undefined {
+  public changeEventCall(field: FormField, e: Event | null, rederInfo: Renderer, fieldValue: any): boolean | undefined {
     if (field.onChange) {
       let changeInfo: any = {
         field: field,
@@ -82,7 +86,7 @@ export abstract class Render {
 
       if (field.listItem?.list) {
         let valuesItem = [];
-        const valueKey = Render.valuesValueKey(field);
+        const valueKey = Renderer.valuesValueKey(field);
 
         for (let val of field.listItem.list) {
           let changeVal = val[valueKey];

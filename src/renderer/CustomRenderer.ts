@@ -1,11 +1,11 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
 import { DaraForm } from "@/DaraForm";
 import * as utils from "@/util/utils";
 import { stringValidator } from "@/rule/stringValidator";
 
-export default class CustomRender extends Render {
+export default class CustomRenderer extends Renderer {
   private customFunction;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -26,7 +26,7 @@ export default class CustomRender extends Render {
     }
   }
 
-  static isDataRender(): boolean {
+  static isDataRenderer(): boolean {
     return false;
   }
 
@@ -37,7 +37,7 @@ export default class CustomRender extends Render {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
-    fieldContainerElement.innerHTML = `<div class="df-field"></div>${Render.getDescriptionTemplate(field)}<div class="df-help-message"></div>`;
+    fieldContainerElement.innerHTML = `<div class="df-field"></div>${Renderer.getDescriptionTemplate(field)}<div class="df-help-message"></div>`;
     const content = fieldContainerElement.querySelector(".df-field") as HTMLElement;
     if (field.trustedTemplate === true) {
       content.innerHTML = String(fieldTemplate);

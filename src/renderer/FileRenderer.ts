@@ -1,5 +1,5 @@
 import { FileInfo, FileRendererOptions, FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { fileValidator } from "@/rule/fileValidator";
 import Language from "@/util/Language";
@@ -7,7 +7,7 @@ import { customChangeEventCall } from "@/event/renderEvents";
 import { DaraForm } from "@/DaraForm";
 import { isArray } from "@daracl/core/utils";
 
-export default class FileRender extends Render {
+export default class FileRenderer extends Renderer {
   private element: HTMLInputElement;
   private removeIds: Array<string | number> = [];
   private uploadFiles: Record<number, File> = {};
@@ -105,7 +105,7 @@ export default class FileRender extends Render {
         <i class="df-form-icon df-help-icon"></i>
       </span>
     </div>
-    ${Render.getDescriptionTemplate(field)}
+    ${Renderer.getDescriptionTemplate(field)}
     <div class="df-file-list"></div>
     <div class="df-help-message"></div>
     `;

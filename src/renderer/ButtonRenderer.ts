@@ -1,8 +1,8 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { DaraForm } from "@/DaraForm";
 
-export default class ButtonRender extends Render {
+export default class ButtonRenderer extends Renderer {
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
     super(daraForm, field, rowElement);
     this.mounted();
@@ -17,7 +17,7 @@ export default class ButtonRender extends Render {
     });
   }
 
-  static isDataRender(): boolean {
+  static isDataRenderer(): boolean {
     return false;
   }
 
@@ -27,7 +27,7 @@ export default class ButtonRender extends Render {
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
     fieldContainerElement.innerHTML = `
-      <button type="button" id="${field.$key}" class="df-btn">${field.label}</button> ${Render.getDescriptionTemplate(field)}
+      <button type="button" id="${field.$key}" class="df-btn">${field.label}</button> ${Renderer.getDescriptionTemplate(field)}
      `;
   }
 

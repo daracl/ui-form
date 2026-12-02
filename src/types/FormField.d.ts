@@ -1,6 +1,6 @@
 import { DaraForm } from "@/DaraForm";
 import { RENDER_TYPE, REGEXP_TYPE, TEXT_ALIGN_TYPE, FIELD_POSITION, OrientationType } from "@/constants";
-import { Render } from "@/renderer/Render";
+import { Renderer } from "@/renderer/Renderer";
 
 export interface OptionCallback {
   (...params: any[]): any;
@@ -64,6 +64,9 @@ export interface FieldStyle {
   tabAlignClass?: string;
 }
 
+/** Vertical alignment followed by horizontal alignment of the field label. */
+export type LabelAlign = `${"top" | "center" | "bottom"} ${TEXT_ALIGN_TYPE}`;
+
 /**
  * form field
  *
@@ -77,6 +80,7 @@ export interface FormField {
   renderType?: RENDER_TYPE | string;
   label: string; // '이름'
   position?: FIELD_POSITION; // 'top'
+  labelAlign?: LabelAlign; // 'center left'
   style?: {
     width?: string | number;
     labelHide?: boolean;
@@ -133,11 +137,11 @@ export interface FormField {
   downloadable?: boolean;
   allowDuplicate?: boolean;
   fileDownload?: OptionCallback; // file download function
-  renderer?: Render; // custom renderer
+  renderer?: Renderer; // custom renderer
   conditional?: ConditionInfo; // 보이기 여부
   rendererOptions?: any | GridOptions; // custom options 옵션
-  $renderType: Render; // render Type
-  $instance: Render; // 실제 render
+  $renderType: Renderer; // render Type
+  $instance: Renderer; // 실제 render
   $orgin: FormField;
   $xssName: string; // xss 변경명
   $key: string; // 내부 key

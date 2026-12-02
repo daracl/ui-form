@@ -1,16 +1,15 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { stringValidator } from "@/rule/stringValidator";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { inputEvent } from "@/event/renderEvents";
 import { DaraForm } from "@/DaraForm";
 
-export default class TextAreaRender extends Render {
-  private element: HTMLTextAreaElement;
+export default class TextRenderer extends Renderer {
+  private element: HTMLInputElement;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
     super(daraForm, field, rowElement);
-
     this.mounted();
     this.setDefaultOption();
     this.setDefaultInfo();
@@ -25,18 +24,15 @@ export default class TextAreaRender extends Render {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
-    let rows = field.rendererOptions?.rows;
-    rows = +rows > 0 ? rows : 3;
-
     fieldContainerElement.innerHTML = `
-        <div class="df-field">
-            <textarea name="${field.$xssName}" rows="${rows}" class="df-form-field df-textarea df-help-icon"></textarea>
-        </div> 
-        ${Render.getDescriptionTemplate(field)}
-        <div class="df-help-message"></div>
-    `;
+      <div class="df-field">
+       <input type="text" name="${field.$xssName}" class="df-form-field df-text df-help-icon" />
+      </div>
+      ${Renderer.getDescriptionTemplate(field)}
+      <div class="df-help-message"></div>
+      `;
 
-    this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLTextAreaElement;
+    this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLInputElement;
   }
 
   getValue() {
@@ -58,7 +54,7 @@ export default class TextAreaRender extends Render {
     resetRowElementStyleClass(this.rowElement);
   }
 
-  getElement(): HTMLElement {
+  getElement(): HTMLInputElement {
     return this.element;
   }
 

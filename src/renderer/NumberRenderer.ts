@@ -1,11 +1,11 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
+import { Renderer } from "./Renderer";
 import { numberValidator } from "@/rule/numberValidator";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { numberInputEvent } from "@/event/renderEvents";
 import { DaraForm } from "@/DaraForm";
 
-export default class NumberRender extends Render {
+export default class NumberRenderer extends Renderer {
   private element: HTMLInputElement;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -29,7 +29,7 @@ export default class NumberRender extends Render {
         <div class="df-field">
             <input type="text" name="${field.$xssName}" class="df-form-field df-number df-help-icon" />
         </div> 
-        ${Render.getDescriptionTemplate(field)}
+        ${Renderer.getDescriptionTemplate(field)}
         <div class="df-help-message"></div>
        `;
     this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLInputElement;

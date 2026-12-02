@@ -3,10 +3,10 @@ import { FieldStyle, FormField } from "@t/FormField";
 import * as utils from "./util/utils";
 import FieldInfoMap from "@/FieldInfoMap";
 
-import { resolveFieldStyle } from "./util/styleUtils";
+import { resolveFieldStyle, resolveLabelAlignClass } from "./util/styleUtils";
 import { DaraForm } from "./DaraForm";
-import TabRender from "./renderer/TabRender";
-import GridRender from "./renderer/GridRender";
+import TabRenderer from "./renderer/TabRenderer";
+import GridRenderer from "./renderer/GridRenderer";
 
 /**
  * form template
@@ -80,6 +80,11 @@ export default class FormTemplate {
 
   public createField(field: FormField, element: Element): void {
     field.$instance = new (field.$renderType as any)(field, element, this.daraform);
+    const label = Array.from(element.children).find((child) => child.classList.contains("df-label") && !child.classList.contains("df-empty"));
+    if (label) {
+      label.classList.remove("df-label-v-top", "df-label-v-center", "df-label-v-bottom", "df-label-h-left", "df-label-h-center", "df-label-h-right");
+      label.classList.add(...resolveLabelAlignClass(field.labelAlign ?? field.$instance.getLabelAlign()).split(" "));
+    }
   }
 
   /**

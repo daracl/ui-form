@@ -1,17 +1,15 @@
-import { FieldStyle, FormField } from "@t/FormField";
-import { Render } from "./Render";
-import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
 import { DaraForm } from "@/DaraForm";
-import * as utils from "@/util/utils";
-import { stringValidator } from "@/rule/stringValidator";
 import { resolveFieldStyle } from "@/util/styleUtils";
-import FormTemplate from "@/FormTemplate";
-import { FormOptions } from "@t/FormOptions";
+import * as utils from "@/util/utils";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
 import { NumberKeyMap } from "@t/DataMap";
+import { FieldStyle, FormField } from "@t/FormField";
+import { FormOptions } from "@t/FormOptions";
+import { Renderer } from "./Renderer";
 
 let $$idx = 0;
 
-export default class GridRender extends Render {
+export default class GridRenderer extends Renderer {
   private customFunction;
   private gridForm;
   private allAddRowInfo = {} as NumberKeyMap;
@@ -56,7 +54,7 @@ export default class GridRender extends Render {
     });
   }
 
-  static isDataRender(): boolean {
+  static isDataRenderer(): boolean {
     return false;
   }
 
@@ -287,4 +285,8 @@ export default class GridRender extends Render {
   }
 
   focus(): void {}
+
+  public getLabelAlign() {
+    return "top left";
+  }
 }

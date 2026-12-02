@@ -1,18 +1,15 @@
 import { FormField } from "@t/FormField";
-import { Render } from "./Render";
-import { numberValidator } from "@/rule/numberValidator";
+import { Renderer } from "./Renderer";
+import { stringValidator } from "@/rule/stringValidator";
 import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
-import { customChangeEventCall, numberInputEvent } from "@/event/renderEvents";
+import { inputEvent } from "@/event/renderEvents";
 import { DaraForm } from "@/DaraForm";
 
-export default class RangeRender extends Render {
-  private element: HTMLInputElement;
-  private rangeNumElement: Element;
+export default class TextAreaRenderer extends Renderer {
+  private element: HTMLTextAreaElement;
 
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
     super(daraForm, field, rowElement);
-
-    this.rangeNumElement = rowElement.querySelector(".df-range-num") as Element;
 
     this.mounted();
     this.setDefaultOption();
@@ -20,13 +17,7 @@ export default class RangeRender extends Render {
   }
 
   mounted() {
-    this.element.addEventListener("input", (e: any) => {
-      this.rangeNumElement.textContent = e.target.value;
-
-      this.element.setAttribute("title", e.target.value);
-      customChangeEventCall(this.field, e, this, this.getValue());
-      this.valid();
-    });
+    inputEvent(this.field, this.element, this);
   }
 
   createField() {
@@ -34,20 +25,18 @@ export default class RangeRender extends Render {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
+    let rows = field.rendererOptions?.rows;
+    rows = +rows > 0 ? rows : 3;
+
     fieldContainerElement.innerHTML = `
         <div class="df-field">
-            <span class="df-range-num"></span>
-            <input type="range" name="${field.$xssName}" class="df-form-field df-range df-help-icon"/>
+            <textarea name="${field.$xssName}" rows="${rows}" class="df-form-field df-textarea df-help-icon"></textarea>
         </div> 
-        ${Render.getDescriptionTemplate(field)}
+        ${Renderer.getDescriptionTemplate(field)}
         <div class="df-help-message"></div>
-       `;
+    `;
 
-    this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLInputElement;
-    this.element.min = String(field.rule?.minimum ?? 0);
-    this.element.max = String(field.rule?.maximum ?? 100);
-    const rangeNumber = fieldContainerElement.querySelector(".df-range-num");
-    if (rangeNumber) rangeNumber.textContent = String(field.defaultValue || 0);
+    this.element = fieldContainerElement.querySelector(`[name="${field.$xssName}"]`) as HTMLTextAreaElement;
   }
 
   getValue() {
@@ -74,10 +63,14 @@ export default class RangeRender extends Render {
   }
 
   valid(): any {
-    const validResult = numberValidator(this.getValue(), this.field);
+    const validResult = stringValidator(this.getValue(), this.field);
 
     invalidMessage(this.field, this.rowElement, validResult);
 
     return validResult;
+  }
+
+  public getLabelAlign() {
+    return "top left";
   }
 }

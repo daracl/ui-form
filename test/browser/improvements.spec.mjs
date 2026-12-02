@@ -5,6 +5,60 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => window.DaraForm);
 });
 
+test('labelAlign centers by default and controls both axes independently', async ({ page }) => {
+  const result = await page.evaluate(() => {
+    window.DaraForm.create(document.querySelector('#form'), { fields: [
+      { name: 'default', label: 'Default' },
+      { name: 'topRight', label: 'Top right', labelAlign: 'top right', style: { position: 'right-left' } },
+      { name: 'bottomCenter', label: 'Bottom center', labelAlign: 'bottom center' },
+    ] });
+    return [...document.querySelectorAll('.df-label')].map(label => ({
+      alignItems: getComputedStyle(label).alignItems,
+      justifyContent: getComputedStyle(label).justifyContent,
+      classes: [...label.classList].filter(name => name.startsWith('df-label-')),
+    }));
+  });
+  expect(result).toEqual([
+    { alignItems: 'center', justifyContent: 'flex-start', classes: ['df-label-v-center', 'df-label-h-left'] },
+    { alignItems: 'flex-start', justifyContent: 'flex-end', classes: ['df-label-v-top', 'df-label-h-right'] },
+    { alignItems: 'flex-end', justifyContent: 'center', classes: ['df-label-v-bottom', 'df-label-h-center'] },
+  ]);
+});
+
+test('renderer label defaults apply to grid and textarea while explicit alignment still wins', async ({ page }) => {
+  const result = await page.evaluate(() => {
+    window.DaraForm.create(document.querySelector('#form'), { fields: [
+      { name: 'gridDefault', label: 'Default grid', renderType: 'grid', children: [{ name: 'first', label: 'First' }] },
+      { name: 'gridCustom', label: 'Custom grid', renderType: 'grid', labelAlign: 'center right', children: [{ name: 'second', label: 'Second' }] },
+      { name: 'area', label: 'Area', renderType: 'textarea' },
+      { name: 'textDefault', label: 'Text' },
+    ] });
+    return [...document.querySelectorAll('#form > .df-form-group > .df-label')].map(label => ({
+      alignItems: getComputedStyle(label).alignItems,
+      justifyContent: getComputedStyle(label).justifyContent,
+    }));
+  });
+  expect(result).toEqual([
+    { alignItems: 'flex-start', justifyContent: 'flex-start' },
+    { alignItems: 'center', justifyContent: 'flex-end' },
+    { alignItems: 'flex-start', justifyContent: 'flex-start' },
+    { alignItems: 'center', justifyContent: 'flex-start' },
+  ]);
+});
+
+test('renderer label default applies to a child field', async ({ page }) => {
+  const result = await page.evaluate(() => {
+    window.DaraForm.create(document.querySelector('#form'), { fields: [
+      { name: 'group', label: 'Group', renderType: 'group', children: [
+        { name: 'area', label: 'Area', renderType: 'textarea' },
+      ] },
+    ] });
+    const label = document.querySelector('#form > .df-form-group .df-row .df-form-group > .df-label');
+    return getComputedStyle(label).alignItems;
+  });
+  expect(result).toBe('flex-start');
+});
+
 test('view mode locks choice and action controls and restores their disabled state', async ({ page }) => {
   const result = await page.evaluate(() => {
     const form = window.DaraForm.create(document.querySelector('#form'), { fields: [

@@ -1,6 +1,10 @@
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { performance } from 'node:perf_hooks';
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { compile } from 'sass';
 import { build } from 'vite';
 import esConfig from '../vite.config.mjs';
 import umdConfig from '../vite.config.umd.mjs';
@@ -38,6 +42,10 @@ const results = await Promise.allSettled([bundles(), ...(selection === 'all' ? [
 const errors = results.filter(result => result.status === 'rejected').map(result => result.reason);
 if (errors.length) throw new AggregateError(errors, 'Build failed');
 if (selection === 'all') {
+  const stylesheet = fileURLToPath(new URL('../style/daracl.form.scss', import.meta.url));
+  for (const [style, filename] of [['expanded', 'daracl.form.css'], ['compressed', 'daracl.form.min.css']]) {
+    writeFileSync(new URL(`../style/${filename}`, import.meta.url), compile(stylesheet, { style, loadPaths: [join(root, 'node_modules')] }).css);
+  }
   buildFiles('dts');
   buildFiles('unmin');
   buildFiles('clean-unmin');

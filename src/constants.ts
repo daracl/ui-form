@@ -1,19 +1,19 @@
-import NumberRender from "@/renderer/NumberRender";
-import TextAreaRender from "@/renderer/TextAreaRender";
-import DropdownRender from "@/renderer/DropdownRender";
-import TextRender from "@/renderer/TextRender";
-import CheckboxRender from "@/renderer/CheckboxRender";
-import RadioRender from "@/renderer/RadioRender";
-import PasswordRender from "@/renderer/PasswordRender";
-import FileRender from "@/renderer/FileRender";
-import CustomRender from "./renderer/CustomRender";
-import GroupRender from "./renderer/GroupRender";
-import HiddenRender from "./renderer/HiddenRender";
-import ButtonRender from "./renderer/ButtonRender";
-import RangeRender from "./renderer/RangeRender";
-import DateRender from "./renderer/DateRender";
-import TabRender from "./renderer/TabRender";
-import GridRender from "./renderer/GridRender";
+import NumberRenderer from "@/renderer/NumberRenderer";
+import TextAreaRenderer from "@/renderer/TextAreaRenderer";
+import DropdownRenderer from "@/renderer/DropdownRenderer";
+import TextRenderer from "@/renderer/TextRenderer";
+import CheckboxRenderer from "@/renderer/CheckboxRenderer";
+import RadioRenderer from "@/renderer/RadioRenderer";
+import PasswordRenderer from "@/renderer/PasswordRenderer";
+import FileRenderer from "@/renderer/FileRenderer";
+import CustomRenderer from "./renderer/CustomRenderer";
+import GroupRenderer from "./renderer/GroupRenderer";
+import HiddenRenderer from "./renderer/HiddenRenderer";
+import ButtonRenderer from "./renderer/ButtonRenderer";
+import RangeRenderer from "./renderer/RangeRenderer";
+import DateRenderer from "./renderer/DateRenderer";
+import TabRenderer from "./renderer/TabRenderer";
+import GridRenderer from "./renderer/GridRenderer";
 
 export type FORM_MODE = "new" | "modify" | "view";
 
@@ -40,26 +40,26 @@ export const RULES = {
 export const FIELD_PREFIX = "dff"; // daracl form field
 export const FILE_REMOVE_IDS_SUFFIX = "RemoveIds";
 
-export const RENDER_TEMPLATE: any = {
-  number: NumberRender,
-  textarea: TextAreaRender,
-  dropdown: DropdownRender,
-  checkbox: CheckboxRender,
-  radio: RadioRender,
-  text: TextRender,
-  password: PasswordRender,
-  file: FileRender,
-  custom: CustomRender,
-  group: GroupRender,
-  hidden: HiddenRender,
-  button: ButtonRender,
-  range: RangeRender,
-  datehour: DateRender,
-  datemonth: DateRender,
-  date: DateRender,
-  datetime: DateRender,
-  tab: TabRender,
-  grid: GridRender,
+export const RENDERER_TEMPLATE: any = {
+  number: NumberRenderer,
+  textarea: TextAreaRenderer,
+  dropdown: DropdownRenderer,
+  checkbox: CheckboxRenderer,
+  radio: RadioRenderer,
+  text: TextRenderer,
+  password: PasswordRenderer,
+  file: FileRenderer,
+  custom: CustomRenderer,
+  group: GroupRenderer,
+  hidden: HiddenRenderer,
+  button: ButtonRenderer,
+  range: RangeRenderer,
+  datehour: DateRenderer,
+  datemonth: DateRenderer,
+  date: DateRenderer,
+  datetime: DateRenderer,
+  tab: TabRenderer,
+  grid: GridRenderer,
 };
 
 export const ALIGN = {
