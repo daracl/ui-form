@@ -37,6 +37,7 @@ let DEFAULT_OPTIONS = {
   mode: "new",
   useTypeValue: true,
   autoCreate: true,
+  preventNativeSubmit: true,
   notValidMessage: "This form is not valid.",
   fields: [],
 } as FormOptions;

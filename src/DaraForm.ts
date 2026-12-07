@@ -74,6 +74,9 @@ export class DaraForm {
 
   private changeListeners: FormChangeListener[] = [];
   private readonly viewDisabledState = new WeakMap<Element, boolean>();
+  private readonly preventNativeSubmit = (event: Event): void => {
+    event.preventDefault();
+  };
 
   constructor(formElement: Element, options: FormOptionsInput, message?: Message) {
     this.options = initFormOptions(options);
@@ -93,6 +96,9 @@ export class DaraForm {
       }
 
       this.formElement = formElement;
+      if (formElement instanceof HTMLFormElement && this.options.preventNativeSubmit !== false) {
+        formElement.addEventListener("submit", this.preventNativeSubmit);
+      }
       this.changeMode(this.options.mode ?? "new");
       this.createForm(this.options.fields);
 
@@ -579,6 +585,7 @@ export class DaraForm {
   }
 
   public destroy = () => {
+    this.formElement.removeEventListener("submit", this.preventNativeSubmit);
     this.formElement.className = this.orginFormStyleClass;
     this.formElement.replaceChildren();
     delete allInstance[this.selector];

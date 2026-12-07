@@ -63,6 +63,8 @@ export interface FormOptions {
    * true or false
    */
   autoCreate?: boolean;
+  /** Prevent the browser's native form submission (including Enter). @default true */
+  preventNativeSubmit?: boolean;
   /**
    * field 자동 포커스
    * @default true

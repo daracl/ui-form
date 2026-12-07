@@ -5,6 +5,36 @@ test.beforeEach(async ({ page }) => {
   await page.waitForFunction(() => window.DaraForm);
 });
 
+test('native submit is prevented by default and can be enabled, with listener removed on destroy', async ({ page }) => {
+  await page.evaluate(() => {
+    const element = document.querySelector('#form');
+    window.submitStates = [];
+    window.form = window.DaraForm.create(element, { fields: [{ name: 'name', label: 'Name' }] });
+    element.addEventListener('submit', event => {
+      window.submitStates.push(event.defaultPrevented);
+      event.preventDefault();
+    });
+  });
+  await page.locator('#form input').press('Enter');
+  expect(await page.evaluate(() => window.submitStates)).toEqual([true]);
+
+  await page.evaluate(() => {
+    const element = document.querySelector('#form');
+    window.form.destroy();
+    window.form = window.DaraForm.create(element, { preventNativeSubmit: false, fields: [{ name: 'name', label: 'Name' }] });
+  });
+  await page.locator('#form input').press('Enter');
+  expect(await page.evaluate(() => window.submitStates)).toEqual([true, false]);
+
+  await page.evaluate(() => {
+    const element = document.querySelector('#form');
+    window.form.destroy();
+    element.innerHTML = '<input type="text">';
+  });
+  await page.locator('#form input').press('Enter');
+  expect(await page.evaluate(() => window.submitStates)).toEqual([true, false, false]);
+});
+
 test('sparse nested fields render without mutating caller options; inputs validate and serialize', async ({ page }) => {
   const initial = await page.evaluate(() => {
     const options = { fields: [{ name: 'hidden', renderType: 'hidden', defaultValue: 'saved' }, , null, { name: 'group', renderType: 'group', children: [{ name: 'name', label: 'Name', required: true }, , undefined] }] };
