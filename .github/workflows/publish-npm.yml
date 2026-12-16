@@ -17,11 +17,11 @@ jobs:
     outputs:
       changed: ${{ steps.version.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 2
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Compare package versions with the previous commit
@@ -58,10 +58,10 @@ jobs:
       # 기본값은 OIDC. 호환되지 않는 환경에서만 저장소 변수를 token으로 설정한다.
       NPM_AUTH_MODE: ${{ vars.NPM_AUTH_MODE || 'oidc' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Validate authentication mode
