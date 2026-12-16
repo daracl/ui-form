@@ -12,12 +12,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # 버전은 package.json 의 packageManager 를 따른다
-      - uses: pnpm/action-setup@v4
+      # Node 를 먼저 준비하고 pnpm 을 설치한다(pnpm/action-setup v6 권장 순서).
+      # setup-node 의 cache: pnpm 은 실행 시점에 PATH 에서 pnpm 을 찾다가 실패하므로 쓰지 않고,
+      # pnpm store 캐시는 pnpm/action-setup 의 cache 로 한다.
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
-          cache: pnpm
+          package-manager-cache: false
+      # pnpm 버전은 package.json 의 packageManager 를 따른다
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm run verify
