@@ -1,10 +1,10 @@
+import type { NumberKeyMap } from "@t/DataMap";
+import type { FieldStyle, FormField } from "@t/FormField";
+import type { FormOptions } from "@t/FormOptions";
 import { DaraForm } from "@/DaraForm";
 import { resolveFieldStyle } from "@/util/styleUtils";
 import * as utils from "@/util/utils";
 import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
-import { NumberKeyMap } from "@t/DataMap";
-import { FieldStyle, FormField } from "@t/FormField";
-import { FormOptions } from "@t/FormOptions";
 import { Renderer } from "./Renderer";
 
 let $$idx = 0;
@@ -67,9 +67,9 @@ export default class GridRenderer extends Renderer {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
-    let theadTemplate = [];
-    let colgroupTemplate = [];
-    let addBtnTemplate = [];
+    const theadTemplate = [];
+    const colgroupTemplate = [];
+    const addBtnTemplate = [];
     addBtnTemplate.push("");
 
     if (field.children) {
@@ -106,14 +106,14 @@ export default class GridRenderer extends Renderer {
    * add row
    */
   addRow(valueItem?: any): void {
-    let rowTemplate = [];
+    const rowTemplate = [];
 
     const options = this.daraForm.getOptions();
     const formTemplate = this.gridForm.formTemplate;
     const parentName = this.field.$xssName;
 
     ++$$idx;
-    let addColumns = [];
+    const addColumns = [];
     rowTemplate.push(`<tr class="df-grid-row">`);
 
     rowTemplate.push("<td>");
@@ -123,14 +123,14 @@ export default class GridRenderer extends Renderer {
     rowTemplate.push("</td>");
 
     for (const childField of this.field.children ?? []) {
-      let fieldStyle: FieldStyle = resolveFieldStyle(options, childField, null, true);
+      const fieldStyle: FieldStyle = resolveFieldStyle(options, childField, null, true);
 
-      let columnField = utils.merge({}, childField) as FormField;
+      const columnField = utils.merge({}, childField) as FormField;
 
       addColumns.push(columnField);
       columnField.$orgin = childField;
-      columnField.name = columnField.name + "_" + $$idx;
-      columnField.$xssName = parentName + "_" + utils.getXssFieldName(columnField);
+      columnField.name = `${columnField.name}_${$$idx}`;
+      columnField.$xssName = `${parentName}_${utils.getXssFieldName(columnField)}`;
 
       formTemplate.addRowFieldInfo(columnField);
 
@@ -151,7 +151,7 @@ export default class GridRenderer extends Renderer {
     }
 
     valueItem = valueItem ?? {};
-    for (let columnField of addColumns) {
+    for (const columnField of addColumns) {
       columnField.$instance = new (columnField.$renderType as any)(columnField, addRowElement?.querySelector(`#${columnField.$xssName}`), this.gridForm);
 
       if (utils.hasOwnProp(valueItem, columnField.$orgin.name)) {
@@ -171,9 +171,9 @@ export default class GridRenderer extends Renderer {
     const rowElement = target.closest("tr");
 
     if (rowElement) {
-      //if (rowElement.parentElement?.childElementCount == 1) return;
+      // if (rowElement.parentElement?.childElementCount == 1) return;
 
-      let rowIdx = (evt.currentTarget as Element)?.getAttribute("data-row-idx") || "-1";
+      const rowIdx = (evt.currentTarget as Element)?.getAttribute("data-row-idx") || "-1";
 
       this.removeFieldInfo(rowIdx);
       rowElement.remove();
@@ -188,7 +188,7 @@ export default class GridRenderer extends Renderer {
     let removeFieldArrs = [] as any;
 
     if (utils.isEmpty(rowIdx)) {
-      for (let key in this.allAddRowInfo) {
+      for (const key in this.allAddRowInfo) {
         removeFieldArrs = removeFieldArrs.concat(this.allAddRowInfo[key]);
       }
       this.allAddRowInfo = {} as NumberKeyMap;
@@ -198,7 +198,7 @@ export default class GridRenderer extends Renderer {
       delete this.allAddRowInfo[rowIdxNum];
     }
 
-    for (let columnField of removeFieldArrs) {
+    for (const columnField of removeFieldArrs) {
       this.gridForm.getFieldInfoMap().removeFieldInfo(columnField.name);
     }
   }
@@ -212,15 +212,15 @@ export default class GridRenderer extends Renderer {
     if (this.customFunction.getValue) {
       return (this.customFunction.getValue as any).call(this, this.field, this.rowElement);
     }
-    let result = [];
+    const result = [];
     const children = this.field.children ?? [];
     const childrenLength = children.length;
-    for (let idx in this.allAddRowInfo) {
+    for (const idx in this.allAddRowInfo) {
       const rowColumns = this.allAddRowInfo[idx];
 
-      let rowInfo = {} as any;
+      const rowInfo = {} as any;
       for (let childIdx = 0; childIdx < childrenLength; childIdx++) {
-        let childField = children[childIdx];
+        const childField = children[childIdx];
         rowInfo[childField.name] = this.gridForm.getFieldValue(rowColumns[childIdx].name); // rowColumns[childIdx].$instance.getValue();
       }
 
@@ -243,7 +243,7 @@ export default class GridRenderer extends Renderer {
 
     this.allRemoveRow();
 
-    for (let valueItem of valueArr) {
+    for (const valueItem of valueArr) {
       this.addRow(valueItem);
     }
   }
@@ -275,7 +275,7 @@ export default class GridRenderer extends Renderer {
       const firstItem = validResult[0];
 
       if (firstItem.message) {
-        firstItem.message = "[" + this.field.label + "] " + firstItem.message;
+        firstItem.message = `[${this.field.label}] ${firstItem.message}`;
 
         return firstItem;
       }

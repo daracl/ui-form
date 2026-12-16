@@ -22,23 +22,24 @@ Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ |
 
 ## Development
 
-Install Node.js 24 LTS and npm. With nvm, run `nvm use` first.
+Install Node.js 24 LTS and pnpm (`corepack enable` picks the version in `packageManager`). With nvm, run `nvm use` first.
 
 ```sh
 git clone https://github.com/daracl/ui-form.git
 cd ui-form
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Open the address printed by Vite at `/uitest/index.html` to search and preview examples. The original form example is at `/uitest/basic.html`. `npm start` starts the same server.
+Open the address printed by Vite at `/uitest/index.html` to search and preview examples. The original form example is at `/uitest/basic.html`. `pnpm start` starts the same server.
 
-- `npm run typecheck`: TypeScript checks
-- `npm test`: shared utility regression tests
-- `npm run build`: ES/CJS, UMD, CSS and declarations
-- `npm run verify`: type checks, Node tests, builds and package smoke tests
+- `pnpm typecheck`: TypeScript checks
+- `pnpm lint` / `pnpm lint:fix`: ESLint + Stylelint (`@daracl/lint-config`; formatting included, Prettier is not used)
+- `pnpm test`: shared utility regression tests
+- `pnpm build`: ES/CJS, UMD, CSS and declarations
+- `pnpm verify`: type checks, Node tests, builds and package smoke tests
 
-Browser regression tests cover the six examples and form interactions. Run `npx playwright install chromium` once, then `npm run verify` followed by `npm run pwtest` (the browser suite also checks the generated dist bundles). To use an already installed Edge instead, set `PLAYWRIGHT_CHANNEL=msedge` in your shell. CI runs both `verify` and browser tests. Browser tests start and stop their own server; no manually running dev server is needed.
+Browser regression tests cover the six examples and form interactions. Run `pnpm exec playwright install chromium` once, then `pnpm verify` followed by `pnpm pwtest` (the browser suite also checks the generated dist bundles). To use an already installed Edge instead, set `PLAYWRIGHT_CHANNEL=msedge` in your shell. CI runs both `verify` and browser tests. Browser tests start and stop their own server; no manually running dev server is needed.
 
 Build configuration is ESM (`vite.config.mjs`). `npm run build` uses one Node process for Vite, generates declarations in parallel, cleans `dist` once and copies public assets once. ES/CJS, UMD, CSS and sourcemap filenames stay unchanged. `npm run build:escjs` and `npm run build:umd` only refresh their own bundles; use the full build for packaging.
 

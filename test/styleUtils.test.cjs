@@ -1,11 +1,15 @@
-const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildSync } = require('esbuild');
 const Module = require('node:module');
+const { test } = require('node:test');
+const { buildSync } = require('esbuild');
 
 const output = buildSync({
-  entryPoints: ['src/util/styleUtils.ts'], bundle: true, platform: 'node',
-  format: 'cjs', write: false, external: ['@daracl/datetimepicker'],
+  entryPoints: ['src/util/styleUtils.ts'],
+  bundle: true,
+  platform: 'node',
+  format: 'cjs',
+  write: false,
+  external: ['@daracl/datetimepicker'],
 }).outputFiles[0].text;
 const compiled = new Module(__filename, module);
 compiled.filename = __filename;

@@ -1,9 +1,9 @@
-import { FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
+import { customChangeEventCall } from "@/event/renderEvents";
 import { numberValidator } from "@/rule/numberValidator";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
-import { customChangeEventCall, numberInputEvent } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class RangeRenderer extends Renderer {
   private element: HTMLInputElement;

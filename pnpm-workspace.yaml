@@ -1,0 +1,16 @@
+shellEmulator: true
+
+trustPolicy: no-downgrade
+
+minimumReleaseAgeExclude:
+  - "@daracl/lint-config"
+
+# 간접 의존도 직접 의존과 같은 버전을 쓴다(이전 package.json 의 overrides). package.json 의 버전을 바꾸면 여기도 같이 바꾼다
+overrides:
+  "@daracl/core": "^0.0.15"
+  esbuild: "^0.28.2"
+
+# 설치 스크립트 실행을 허용하는 패키지
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true

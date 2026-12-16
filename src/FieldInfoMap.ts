@@ -1,10 +1,10 @@
+import type { DaraForm } from "./DaraForm";
+import type { FormField } from "./types/FormField";
+import type { ValidResult } from "./types/ValidResult";
 import { FIELD_PREFIX, FILE_REMOVE_IDS_SUFFIX } from "@/constants";
-import { FormField } from "./types/FormField";
-import { ValidResult } from "./types/ValidResult";
-import { getRenderer } from "./util/renderFactory";
 import Language from "./util/Language";
+import { getRenderer } from "./util/renderFactory";
 import * as utils from "./util/utils";
-import { DaraForm } from "./DaraForm";
 
 interface NumberFieldMap {
   [key: string]: FormField;
@@ -159,19 +159,19 @@ export default class FieldInfoMap {
     const result = this.cleanFieldValues(formValue);
 
     if (validationCheck !== true) {
-      for (let [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
+      for (const [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
         if (this.isConditionFieldCheck(fieldInfo)) addFormValue(result, fieldInfo, useTypeValue);
       }
       return result;
     }
 
     return new Promise((resolve, reject) => {
-      for (let [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
+      for (const [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
         if (!this.isConditionFieldCheck(fieldInfo)) {
           continue;
         }
 
-        let fieldValid = this.getFieldValidation(fieldInfo, true);
+        const fieldValid = this.getFieldValidation(fieldInfo, true);
 
         if (fieldValid !== true) {
           reject(new Error(fieldValid.message, { cause: fieldValid }));
@@ -194,9 +194,9 @@ export default class FieldInfoMap {
       return data;
     };
     if (validationCheck !== true) {
-      let reval = createFormData();
+      const reval = createFormData();
 
-      for (let [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
+      for (const [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
         if (this.isConditionFieldCheck(fieldInfo)) addFieldFormData(reval, fieldInfo, useTypeValue);
       }
 
@@ -204,14 +204,14 @@ export default class FieldInfoMap {
     }
 
     return new Promise((resolve, reject) => {
-      let reval = createFormData();
+      const reval = createFormData();
 
-      for (let [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
+      for (const [key, fieldInfo] of Object.entries(this.allFieldInfo)) {
         if (!this.isConditionFieldCheck(fieldInfo)) {
           continue;
         }
 
-        let fieldValid = this.getFieldValidation(fieldInfo, true);
+        const fieldValid = this.getFieldValidation(fieldInfo, true);
 
         if (fieldValid !== true) {
           reject(new Error(fieldValid.message, { cause: fieldValid }));
@@ -300,7 +300,7 @@ export default class FieldInfoMap {
       const fieldInfo = this.allFieldInfo[fieldKey];
       if (!fieldInfo) return;
 
-      let condFlag = this.isConditionField(fieldInfo);
+      const condFlag = this.isConditionField(fieldInfo);
 
       if (condFlag) {
         fieldInfo.$instance.show();
@@ -359,7 +359,7 @@ function addFormValue(formData: any, fieldInfo: FormField, useTypeValue?: boolea
   } else {
     if (useTypeValue !== true) {
       if (utils.isTabType(fieldInfo)) {
-        for (let [key, value] of Object.entries(fieldValue)) {
+        for (const [key, value] of Object.entries(fieldValue)) {
           formData[key] = value;
         }
       } else {
@@ -385,7 +385,7 @@ function addFieldFormData(formData: FormData, fieldInfo: FormField, useTypeValue
   if (fieldInfo.renderType === "file") {
     const uploadFiles = fieldValue["uploadFile"];
     formData.delete(fieldInfo.$validName);
-    for (let uploadFile of uploadFiles) {
+    for (const uploadFile of uploadFiles) {
       formData.append(fieldInfo.$validName, uploadFile);
     }
 
@@ -395,7 +395,7 @@ function addFieldFormData(formData: FormData, fieldInfo: FormField, useTypeValue
   } else {
     if (useTypeValue !== true) {
       if (utils.isTabType(fieldInfo)) {
-        for (let [key, value] of Object.entries(fieldValue)) {
+        for (const [key, value] of Object.entries(fieldValue)) {
           formData.set(key, value as any);
         }
       } else {

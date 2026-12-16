@@ -1,10 +1,10 @@
-import { Message } from "@t/Message";
-import { FormField } from "../types/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { Message } from "@t/Message";
+import type { ValidResult } from "@t/ValidResult";
+import type { FormField } from "../types/FormField";
 import { RULES } from "@/constants";
 import { unReplace } from "./utils";
 
-let localeMessage: Message = {
+const localeMessage: Message = {
   file: {
     maxFileSize: "파일 크기는 {maxFileSize}바이트 이하여야 합니다.",
     maxFiles: "파일은 최대 {maxFiles}개까지 선택할 수 있습니다.",
@@ -85,7 +85,7 @@ class Language {
   public validMessage(field: FormField, validResult: ValidResult): string[] {
     let messageFormat = "";
 
-    let messageFormats: string[] = [];
+    const messageFormats: string[] = [];
 
     if (validResult.regexp) {
       messageFormat = (this.lang.regexp as any)[validResult.regexp];

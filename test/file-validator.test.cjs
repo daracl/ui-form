@@ -1,7 +1,7 @@
-const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildSync } = require('esbuild');
 const Module = require('node:module');
+const { test } = require('node:test');
+const { buildSync } = require('esbuild');
 
 const output = buildSync({ entryPoints: ['src/rule/fileValidator.ts'], bundle: true, platform: 'node', format: 'cjs', write: false, tsconfig: 'tsconfig.json' }).outputFiles[0].text;
 const compiled = new Module(__filename, module);

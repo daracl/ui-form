@@ -1,12 +1,12 @@
-import { FormField, ValuesInfo } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField, ValuesInfo } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
+import type { DaraForm } from "@/DaraForm";
 import { RULES } from "@/constants";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { dropdownChangeEvent } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
-import * as utils from "@/util/utils";
 import Language from "@/util/Language";
+import * as utils from "@/util/utils";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class DropdownRenderer extends Renderer {
   private element: HTMLSelectElement;
@@ -24,7 +24,7 @@ export default class DropdownRenderer extends Renderer {
     const valueKey = DropdownRenderer.valuesValueKey(field);
     let initDefaultValueFlag = false;
     this.field.listItem?.list?.forEach((item) => {
-      let itemValue = item[valueKey];
+      const itemValue = item[valueKey];
       if (item.selected) {
         this.defaultSelected = itemValue;
       }
@@ -59,7 +59,7 @@ export default class DropdownRenderer extends Renderer {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
-    let template = ` <div class="df-field"><select name="${field.$xssName}" class="df-form-field df-dropdown">
+    const template = ` <div class="df-field"><select name="${field.$xssName}" class="df-form-field df-dropdown">
           ${this.dropdownValuesTemplate(field)}
           </select> <i class="df-help-icon"></i></div>
                 ${Renderer.getDescriptionTemplate(field)}

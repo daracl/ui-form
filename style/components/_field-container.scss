@@ -9,7 +9,7 @@
     }
 
     > div + .df-row {
-      margin-top: 0px;
+      margin-top: 0;
     }
     .df-field {
       position: relative;
@@ -41,7 +41,7 @@
     }
 
     .df-description {
-      padding: 3px 0px 0px;
+      padding: 3px 0 0;
       font-size: var(--df-font-size-sm);
     }
   }

@@ -1,18 +1,28 @@
 {
   "files.eol": "\n",
-    "liveServer.settings.port": 5504
-    ,"liveSassCompile.settings.formats": [
-        // This is Default.
-        {
-            "format": "expanded",
-            "extensionName": ".css",
-            "savePath": "~/../dist/"
-        },
-        // More Complex
-        {
-            "format": "compressed",
-            "extensionName": ".min.css",
-            "savePath": "~/../dist/"
-        }
-    ]
+  "liveServer.settings.port": 5504,
+  "liveSassCompile.settings.formats": [
+    // This is Default.
+    {
+      "format": "expanded",
+      "extensionName": ".css",
+      "savePath": "~/../dist/"
+    },
+    // More Complex
+    {
+      "format": "compressed",
+      "extensionName": ".min.css",
+      "savePath": "~/../dist/"
+    }
+  ],
+
+  // 포맷은 ESLint(@stylistic) / Stylelint 자동 수정으로 한다(Prettier 미사용)
+  "prettier.enable": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit"
+  },
+  "eslint.validate": ["javascript", "typescript"],
+  "stylelint.validate": ["css", "scss"]
 }

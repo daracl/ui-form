@@ -1,5 +1,5 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 import { RULES } from "@/constants";
 import * as utils from "@/util/utils";
 import { validator } from "./validator";
@@ -16,7 +16,7 @@ export const stringValidator = (value: string, field: FormField): ValidResult | 
     return true;
   }
 
-  let result: ValidResult = { name: field.name, constraint: [] };
+  const result: ValidResult = { name: field.name, constraint: [] };
 
   if (field.required && utils.isBlank(value)) {
     result.constraint.push(RULES.REQUIRED);

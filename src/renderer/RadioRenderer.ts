@@ -1,12 +1,12 @@
-import { FormField, ValuesInfo } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField, ValuesInfo } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
+import type { DaraForm } from "@/DaraForm";
 import { OrientationMap, RULES } from "@/constants";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
 import { customChangeEventCall } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
-import * as utils from "@/util/utils";
 import { orientationClassName } from "@/util/styleUtils";
+import * as utils from "@/util/utils";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class RadioRenderer extends Renderer {
   private defaultCheckValue;
@@ -23,7 +23,7 @@ export default class RadioRenderer extends Renderer {
     const valueKey = RadioRenderer.valuesValueKey(field);
     let initDefaultValueFlag = false;
     this.field.listItem?.list?.forEach((item) => {
-      let itemValue = item[valueKey];
+      const itemValue = item[valueKey];
       if (item.selected) {
         this.defaultCheckValue = itemValue;
       }
@@ -89,7 +89,7 @@ export default class RadioRenderer extends Renderer {
             ${utils.escapeHtml(Renderer.valuesLabelValue(labelKey, val))}
         </label>
         </span>
-                `
+                `,
       );
     });
     templates.push(`<i class="df-form-icon df-help-icon"></i></div></div>
@@ -146,7 +146,7 @@ export default class RadioRenderer extends Renderer {
     const elements = this.rowElement.querySelectorAll(this.getSelector());
 
     elements.forEach((ele) => {
-      let radioEle = ele as HTMLInputElement;
+      const radioEle = ele as HTMLInputElement;
       if (radioEle.value == value) {
         radioEle.checked = true;
       } else {

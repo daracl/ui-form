@@ -1,8 +1,8 @@
-import { FIELD_POSITION_STYLE } from "@/constants";
-import { FieldStyle, FormField } from "@t/FormField";
-import { FormOptions } from "@t/FormOptions";
-import { isNumber } from "./utils";
+import type { FieldStyle, FormField } from "@t/FormField";
+import type { FormOptions } from "@t/FormOptions";
 import { resolveClassName } from "@daracl/core/utils";
+import { FIELD_POSITION_STYLE } from "@/constants";
+import { isNumber } from "./utils";
 
 /**
  * field style 처리
@@ -33,7 +33,7 @@ export function resolveFieldStyle(formOptions: FormOptions, field: FormField, be
   const width = field.style?.width;
   const positionArr = FIELD_POSITION_STYLE[field.style?.position ?? ""] ?? FIELD_POSITION_STYLE[position] ?? FIELD_POSITION_STYLE.top;
 
-  fieldStyle.fieldClass = `${positionArr[0] ? "df-" + positionArr[0] : ""} ${field.style?.customClass || ""}`;
+  fieldStyle.fieldClass = `${positionArr[0] ? `df-${positionArr[0]}` : ""} ${field.style?.customClass || ""}`;
   if (width) {
     if (isNumber(width)) {
       fieldStyle.fieldClass += isNumber(width) ? ` df-col-xs-${width}` : "";
@@ -42,7 +42,7 @@ export function resolveFieldStyle(formOptions: FormOptions, field: FormField, be
     }
   }
 
-  fieldStyle.tabAlignClass = "df-tab-al-" + (["right", "center"].includes(field.style?.tabAlign ?? "") ? field.style?.tabAlign : "left");
+  fieldStyle.tabAlignClass = `df-tab-al-${["right", "center"].includes(field.style?.tabAlign ?? "") ? field.style?.tabAlign : "left"}`;
 
   const labelWidth = field.style?.labelWidth || defaultLabelWidth;
   fieldStyle.labelAlignClass = resolveLabelAlignClass(field.labelAlign ?? "center left");

@@ -1,9 +1,9 @@
-import { FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { stringValidator } from "@/rule/stringValidator";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { inputEvent } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
+import { stringValidator } from "@/rule/stringValidator";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class PasswordRenderer extends Renderer {
   private element: HTMLInputElement;

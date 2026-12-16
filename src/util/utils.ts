@@ -1,12 +1,13 @@
 import type { FormField } from "@t/FormField";
 import { isBlank, isNumeric, isPlainObject, isUndefined, objectDeepMerge, xss as replaceXss, unXss as unReplace } from "@daracl/core/utils";
-export { isArray, isBlank, isFunction, isString, isUndefined, isPlainObject, isNil as isEmpty, hasProperty as hasOwnProp, getHashCode, templateToElement } from "@daracl/core/utils";
+
+export { getHashCode, hasProperty as hasOwnProp, isArray, isBlank, isNil as isEmpty, isFunction, isPlainObject, isString, isUndefined, templateToElement } from "@daracl/core/utils";
 export { replaceXss, unReplace };
 export const escapeHtml = (value: unknown): string => replaceXss(String(value ?? ""));
 
 export const unFieldName = (fieldName: string): string => {
   if (fieldName) {
-    return unReplace(fieldName).replaceAll('"', '\\"');
+    return unReplace(fieldName).replaceAll("\"", "\\\"");
   }
   return "";
 };
@@ -63,7 +64,7 @@ export const getXssFieldName = (field: FormField): string => {
       returnText = returnText.replace(/[&<>"']/g, "_");
     }
 
-    return "df_" + returnText;
+    return `df_${returnText}`;
   }
 
   return field.$xssName;

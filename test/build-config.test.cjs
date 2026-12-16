@@ -1,5 +1,5 @@
-const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const { test } = require('node:test');
 
 test('dev server has a restricted host and filesystem without disabling host validation', async () => {
   const { commonConfig, root } = await import('../vite.common.mjs');
@@ -21,7 +21,10 @@ test('dev server rejects untrusted hosts, cross-origin reads and files outside t
   const outside = join(directory, 'sentinel.txt');
   writeFileSync(outside, 'must-not-be-served');
   const server = await createServer({
-    ...commonConfig, root, configFile: false, logLevel: 'silent',
+    ...commonConfig,
+    root,
+    configFile: false,
+    logLevel: 'silent',
     optimizeDeps: { noDiscovery: true, include: [] },
     server: { ...commonConfig.server, port: 0, open: false, watch: null },
   });
@@ -33,7 +36,7 @@ test('dev server rejects untrusted hosts, cross-origin reads and files outside t
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
   const request = (path, headers = {}) => new Promise((done, reject) => {
-    require('node:http').get(`${base}${path}`, { headers }, response => {
+    require('node:http').get(`${base}${path}`, { headers }, (response) => {
       response.resume();
       response.once('end', () => done(response));
     }).once('error', reject);

@@ -1,7 +1,7 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
-import { regexpValidator } from "./regexpValidator";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 import * as utils from "@/util/utils";
+import { regexpValidator } from "./regexpValidator";
 
 /**
  *  validator  ,  regexp 체크 .

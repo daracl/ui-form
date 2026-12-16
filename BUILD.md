@@ -26,7 +26,7 @@ The initial measured build improvement is approximately 69%. A later full verifi
 
 ## Verification
 
-Run `npm ci`, `npm run verify`, and `npm run audit:security:all` after cloning or changing dependencies. Verification includes utility/layout regressions, live dev-server host/CORS/filesystem checks and package smoke tests for ES/CJS/UMD exports, styles, declarations and source maps.
+Run `pnpm install --frozen-lockfile`, `pnpm run verify`, and `pnpm run audit:security:all` after cloning or changing dependencies. Verification includes utility/layout regressions, live dev-server host/CORS/filesystem checks and package smoke tests for ES/CJS/UMD exports, styles, declarations and source maps.
 
 The initial build-configuration verification passed 11 tests and preserved all 57 baseline artifact paths. `npm run docs:gen` also succeeded, with 9 documentation warnings about referenced types not included as documentation entry points. Those are separate from the removed Vite/Sass API deprecations.
 

@@ -74,5 +74,10 @@
 ## 프로젝트 고유 지침
 
 <!-- ui-common-harness:custom-start -->
-(여기에 이 프로젝트에만 해당하는 규칙을 적는다. 이 구역은 하네스를 다시 적용해도 유지된다.)
+- **패키지 관리자는 pnpm 이다**(`packageManager`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`). 위 "명령어" 표의 `npm run <이름>` 은 `pnpm run <이름>` 으로 실행한다. `npm install` / `package-lock.json` 은 쓰지 않는다. `npm` 은 배포 워크플로의 `npm publish` 에만 쓴다.
+- **코드 검사와 포맷은 `@daracl/lint-config`** 를 쓴다(Prettier 미사용, `.prettierrc` 는 더 이상 기준이 아니다). `pnpm lint` / `pnpm lint:fix`.
+  - `eslint.config.mjs`: `src` 는 2칸 · 큰따옴표 · 세미콜론 · 끝 쉼표 · 화살표 함수 인자 괄호. 설정 파일 · `scripts` · `test` 는 작은따옴표.
+  - `stylelint.config.mjs`: SCSS. 클래스명은 kebab-case 또는 BEM.
+  - `eslint.config.mjs` 맨 아래의 "기존 코드에 남아 있는 항목" 블록(`eqeqeq` 등 경고)은 해당 코드를 고친 뒤 지운다.
+- `pnpm-workspace.yaml` 의 `overrides` 는 `package.json` 의 `@daracl/core`, `esbuild` 버전과 같이 바꾼다.
 <!-- ui-common-harness:custom-end -->

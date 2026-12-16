@@ -1,5 +1,5 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 import Language from "./Language";
 
 export const invalidMessage = (field: FormField, rowElement: Element, validResult: ValidResult | boolean) => {

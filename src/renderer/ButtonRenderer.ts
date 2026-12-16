@@ -1,6 +1,6 @@
-import { FormField } from "@t/FormField";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { Renderer } from "./Renderer";
-import { DaraForm } from "@/DaraForm";
 
 export default class ButtonRenderer extends Renderer {
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {

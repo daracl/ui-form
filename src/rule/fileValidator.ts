@@ -1,5 +1,5 @@
-import { FileInfo, FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { FileInfo, FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 import { RULES } from "@/constants";
 
 /**

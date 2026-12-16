@@ -1,5 +1,5 @@
-import { FormField } from "@t/FormField";
-import { Renderer } from "@/renderer/Renderer";
+import type { FormField } from "@t/FormField";
+import type { Renderer } from "@/renderer/Renderer";
 import * as utils from "@/util/utils";
 
 export const inputEvent = (field: FormField, element: Element, renderInfo: Renderer) => {

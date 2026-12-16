@@ -1,5 +1,5 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 
 const regexp = {
   mobile: /^\d{3}-\d{3,4}-\d{4}$/,

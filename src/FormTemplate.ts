@@ -1,12 +1,10 @@
-import { FormOptions } from "@t/FormOptions";
-import { FieldStyle, FormField } from "@t/FormField";
-import * as utils from "./util/utils";
-import FieldInfoMap from "@/FieldInfoMap";
+import type { FieldStyle, FormField } from "@t/FormField";
+import type { FormOptions } from "@t/FormOptions";
+import type { DaraForm } from "./DaraForm";
+import type FieldInfoMap from "@/FieldInfoMap";
 
 import { resolveFieldStyle, resolveLabelAlignClass } from "./util/styleUtils";
-import { DaraForm } from "./DaraForm";
-import TabRenderer from "./renderer/TabRenderer";
-import GridRenderer from "./renderer/GridRenderer";
+import * as utils from "./util/utils";
 
 /**
  * form template
@@ -54,9 +52,9 @@ export default class FormTemplate {
    * @returns {string} row template
    */
   public addRowTemplate(field: FormField): void {
-    let labelHideFlag = this.isLabelHide(field);
+    const labelHideFlag = this.isLabelHide(field);
 
-    let fieldStyle: FieldStyle = resolveFieldStyle(this.options, field, null, labelHideFlag);
+    const fieldStyle: FieldStyle = resolveFieldStyle(this.options, field, null, labelHideFlag);
 
     this.addRowFieldInfo(field);
 
@@ -128,7 +126,7 @@ export default class FormTemplate {
         beforeField = childField;
       }
 
-      let labelHideFlag = this.isLabelHide(childField);
+      const labelHideFlag = this.isLabelHide(childField);
 
       let childFieldStyle;
 

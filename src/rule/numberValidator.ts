@@ -1,8 +1,8 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
 import { RULES } from "@/constants";
-import { validator } from "./validator";
 import * as utils from "@/util/utils";
+import { validator } from "./validator";
 
 /**
  * 숫자 유효성 체크

@@ -1,9 +1,9 @@
-import { FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { numberValidator } from "@/rule/numberValidator";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { numberInputEvent } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
+import { numberValidator } from "@/rule/numberValidator";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class NumberRenderer extends Renderer {
   private element: HTMLInputElement;

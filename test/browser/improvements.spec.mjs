@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/test/browser/fixture.html');
@@ -12,10 +12,10 @@ test('labelAlign centers by default and controls both axes independently', async
       { name: 'topRight', label: 'Top right', labelAlign: 'top right', style: { position: 'right-left' } },
       { name: 'bottomCenter', label: 'Bottom center', labelAlign: 'bottom center' },
     ] });
-    return [...document.querySelectorAll('.df-label')].map(label => ({
+    return [...document.querySelectorAll('.df-label')].map((label) => ({
       alignItems: getComputedStyle(label).alignItems,
       justifyContent: getComputedStyle(label).justifyContent,
-      classes: [...label.classList].filter(name => name.startsWith('df-label-')),
+      classes: [...label.classList].filter((name) => name.startsWith('df-label-')),
     }));
   });
   expect(result).toEqual([
@@ -33,7 +33,7 @@ test('renderer label defaults apply to grid and textarea while explicit alignmen
       { name: 'area', label: 'Area', renderType: 'textarea' },
       { name: 'textDefault', label: 'Text' },
     ] });
-    return [...document.querySelectorAll('#form > .df-form-group > .df-label')].map(label => ({
+    return [...document.querySelectorAll('#form > .df-form-group > .df-label')].map((label) => ({
       alignItems: getComputedStyle(label).alignItems,
       justifyContent: getComputedStyle(label).justifyContent,
     }));
@@ -63,23 +63,28 @@ test('horizontal children share remaining space by default and preserve explicit
   const result = await page.evaluate(() => {
     const form = window.DaraForm.create(document.querySelector('#form'), { autoFocus: false, fields: [
       { name: 'two', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true }, children: [
-        { name: 'twoA', label: 'A' }, { name: 'twoB', label: 'B' },
+        { name: 'twoA', label: 'A' },
+        { name: 'twoB', label: 'B' },
       ] },
       { name: 'three', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true }, children: [
-        { name: 'threeA', label: 'A' }, { name: 'threeB', label: 'B' }, { name: 'threeC', label: 'C' },
+        { name: 'threeA', label: 'A' },
+        { name: 'threeB', label: 'B' },
+        { name: 'threeC', label: 'C' },
       ] },
       { name: 'mixed', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true, equalChildWidth: true }, children: [
         { name: 'pixels', label: 'Pixels', style: { width: '120px' } },
         { name: 'columns', label: 'Columns', style: { width: 3 } },
-        { name: 'flexA', label: 'A' }, { name: 'flexB', label: 'B' },
+        { name: 'flexA', label: 'A' },
+        { name: 'flexB', label: 'B' },
       ] },
       { name: 'legacy', label: '', renderType: 'group', orientation: 'horizontal', style: { labelHide: true, equalChildWidth: false }, children: [
-        { name: 'legacyA', label: 'A' }, { name: 'legacyB', label: 'B' },
+        { name: 'legacyA', label: 'A' },
+        { name: 'legacyB', label: 'B' },
       ] },
     ] });
-    const bounds = name => {
+    const bounds = (name) => {
       const row = document.getElementById(form.getField(name).$key).querySelector('.df-equal-child-width');
-      return { width: row.getBoundingClientRect().width, children: [...row.children].map(child => {
+      return { width: row.getBoundingClientRect().width, children: [...row.children].map((child) => {
         const rect = child.getBoundingClientRect();
         return { width: rect.width, y: rect.y };
       }) };
@@ -111,11 +116,11 @@ test('view mode locks choice and action controls and restores their disabled sta
       { name: 'action', label: 'Action', renderType: 'button' },
     ] });
     form.changeMode('view');
-    const inView = [...document.querySelectorAll('.df-checkbox, .df-dropdown, .df-field-container > button')].map(el => el.disabled);
+    const inView = [...document.querySelectorAll('.df-checkbox, .df-dropdown, .df-field-container > button')].map((el) => el.disabled);
     form.setFieldItems('choice', [{ value: 'c', label: 'C' }]);
     const newItemDisabled = document.querySelector('.df-checkbox').disabled;
     form.changeMode('modify');
-    const afterEdit = [...document.querySelectorAll('.df-checkbox, .df-dropdown, .df-field-container > button')].map(el => el.disabled);
+    const afterEdit = [...document.querySelectorAll('.df-checkbox, .df-dropdown, .df-field-container > button')].map((el) => el.disabled);
     return { inView, newItemDisabled, afterEdit };
   });
   expect(result).toEqual({ inView: [true, true, true, true], newItemDisabled: true, afterEdit: [false, false, false] });
@@ -171,7 +176,7 @@ test('file sizes use MB by default and the configured display unit', async ({ pa
       { fileId: 1, fileName: 'saved.txt', fileSize: 1048576 },
       { fileId: 2, fileName: 'unknown.txt' },
     ]);
-    const defaultSizes = [...document.querySelectorAll('#form .df-file-size')].map(el => el.textContent);
+    const defaultSizes = [...document.querySelectorAll('#form .df-file-size')].map((el) => el.textContent);
     const secondHost = document.createElement('div');
     document.body.append(secondHost);
     const kbForm = window.DaraForm.create(secondHost, { fields: [
@@ -179,7 +184,7 @@ test('file sizes use MB by default and the configured display unit', async ({ pa
     ] });
     kbForm.setFieldItems('files', [{ fileId: 3, fileName: 'stored.txt', fileSize: '1536' }]);
     kbForm.getField('files').$instance.addFiles([new File([new Uint8Array(2048)], 'new.txt')]);
-    const kbSizes = [...secondHost.querySelectorAll('.df-file-size')].map(el => el.textContent);
+    const kbSizes = [...secondHost.querySelectorAll('.df-file-size')].map((el) => el.textContent);
     return { defaultSizes, kbSizes, missingSize: document.querySelectorAll('#form .df-file-item')[1].querySelector('.df-file-size') === null };
   });
   expect(result).toEqual({ defaultSizes: ['1.00 MB'], kbSizes: ['1.50 KB', '2.00 KB'], missingSize: true });
@@ -213,15 +218,9 @@ test('파일명은 텍스트로 표시하고 파일 옵션과 삭제 훅을 적�
     window.removals = 0;
     window.changes = 0;
     window.allowRemove = false;
-    window.form = window.DaraForm.create(document.querySelector('#form'), { fields: [{ name: 'files', label: 'Files', renderType: 'file',
-      listItem: { valueField: 'id', labelField: 'title' },
-      rendererOptions: { buttonLabel: '첨부 선택', multiple: false, accept: ['.txt'], onRemove: () => { window.removals++; return window.allowRemove; } },
-      onChange: () => { window.changes++; },
-    }] });
+    window.form = window.DaraForm.create(document.querySelector('#form'), { fields: [{ name: 'files', label: 'Files', renderType: 'file', listItem: { valueField: 'id', labelField: 'title' }, rendererOptions: { buttonLabel: '첨부 선택', multiple: false, accept: ['.txt'], onRemove: () => { window.removals++; return window.allowRemove; } }, onChange: () => { window.changes++; } }] });
     window.form.setValue({ files: [{ id: 7, title: '<img src=x onerror=alert(1)>.txt', fileSize: 1 }] });
-    return { name: document.querySelector('.df-file-name').textContent, imageCount: document.querySelectorAll('.df-file-name img').length,
-      label: document.querySelector('.df-file-button-text').textContent, multiple: document.querySelector('input[type=file]').multiple,
-      accept: document.querySelector('input[type=file]').accept, downloadable: !!document.querySelector('.df-file-download') };
+    return { name: document.querySelector('.df-file-name').textContent, imageCount: document.querySelectorAll('.df-file-name img').length, label: document.querySelector('.df-file-button-text').textContent, multiple: document.querySelector('input[type=file]').multiple, accept: document.querySelector('input[type=file]').accept, downloadable: !!document.querySelector('.df-file-download') };
   });
   expect(initial).toEqual({ name: '<img src=x onerror=alert(1)>.txt', imageCount: 0, label: '첨부 선택', multiple: false, accept: '.txt', downloadable: true });
   await page.locator('.df-file-remove').click();
@@ -243,7 +242,7 @@ test('같은 파일을 다시 고를 수 있고 제한 위반은 검증을 막�
   await input.setInputFiles({ name: 'large.txt', mimeType: 'text/plain', buffer: Buffer.from('abcd') });
   await expect(page.locator('.df-help-message')).toContainText('파일 크기');
   expect(await page.evaluate(() => window.form.getValue(true).then(() => false, () => true))).toBe(true);
-  const data = await page.evaluate(() => window.form.getFormDataValue().getAll('files').map(file => file.name));
+  const data = await page.evaluate(() => window.form.getFormDataValue().getAll('files').map((file) => file.name));
   expect(data).toEqual(['a.txt', 'large.txt']);
 });
 
@@ -274,7 +273,7 @@ test('조건 반전과 삭제 ID FormData 반복 항목이 동작한다', async 
     const hidden = !('detail' in form.getValue());
     form.setFieldValue('toggle', 'no');
     const shown = 'detail' in form.getValue();
-    document.querySelectorAll('.df-file-remove').forEach(element => element.click());
+    document.querySelectorAll('.df-file-remove').forEach((element) => element.click());
     return { hidden, shown, ids: form.getFormDataValue().getAll('filesRemoveIds') };
   });
   expect(result).toEqual({ hidden: true, shown: true, ids: ['7', '8'] });

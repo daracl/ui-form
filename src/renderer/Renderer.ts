@@ -1,6 +1,6 @@
-import { FormField } from "@t/FormField";
-import { ValidResult } from "@t/ValidResult";
-import { DaraForm } from "@/DaraForm";
+import type { FormField } from "@t/FormField";
+import type { ValidResult } from "@t/ValidResult";
+import type { DaraForm } from "@/DaraForm";
 import * as utils from "@/util/utils";
 
 export abstract class Renderer {
@@ -70,26 +70,26 @@ export abstract class Renderer {
 
   public static getDescriptionTemplate(field: FormField): string {
     const classNames = field.descriptionClass ? utils.replaceXss(field.descriptionClass) : "";
-    const style = field.descriptionStyle ? 'style="' + utils.replaceXss(field.descriptionStyle) + '"' : "";
+    const style = field.descriptionStyle ? `style="${utils.replaceXss(field.descriptionStyle)}"` : "";
 
     return field.description ? `<div class="df-description ${classNames}" ${style}>${utils.escapeHtml(field.description)}</div>` : "";
   }
 
   public changeEventCall(field: FormField, e: Event | null, rederInfo: Renderer, fieldValue: any): boolean | undefined {
     if (field.onChange) {
-      let changeInfo: any = {
-        field: field,
+      const changeInfo: any = {
+        field,
         evt: e,
         oldValue: field.$value,
         value: fieldValue,
       };
 
       if (field.listItem?.list) {
-        let valuesItem = [];
+        const valuesItem = [];
         const valueKey = Renderer.valuesValueKey(field);
 
-        for (let val of field.listItem.list) {
-          let changeVal = val[valueKey];
+        for (const val of field.listItem.list) {
+          const changeVal = val[valueKey];
           if (utils.isString(fieldValue)) {
             if (changeVal == fieldValue) {
               valuesItem.push(val);
@@ -159,7 +159,7 @@ export abstract class Renderer {
   }
 
   public setActive(id: string): void {
-    //console.log("parent");
+    // console.log("parent");
   }
 
   public setDisabled(flag: boolean) {
@@ -174,7 +174,7 @@ export abstract class Renderer {
   }
 
   public commonValidator() {
-    //this.field.diff
+    // this.field.diff
   }
 
   public static valuesValueKey(field: FormField): string {

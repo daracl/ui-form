@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/test/browser/fixture.html');
@@ -38,8 +38,8 @@ test('선택지의 문구와 값은 HTML로 실행되지 않는다', async ({ pa
     form.setFieldItems('dropdown', [{ label: payload, value }]);
     return {
       images: document.querySelectorAll('#form img').length,
-      labels: [...document.querySelectorAll('.df-field-item label')].map(element => element.textContent.trim()),
-      values: [...document.querySelectorAll('.df-checkbox, .df-radio, .df-dropdown option:not([value=""])')].map(element => element.value),
+      labels: [...document.querySelectorAll('.df-field-item label')].map((element) => element.textContent.trim()),
+      values: [...document.querySelectorAll('.df-checkbox, .df-radio, .df-dropdown option:not([value=""])')].map((element) => element.value),
       triggered: window.__securityTriggered,
     };
   });

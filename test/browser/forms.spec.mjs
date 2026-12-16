@@ -1,9 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 for (const example of ['basic', 'renderer', 'selectbox-multi', 'sub-group', 'tab', 'grid', 'radio-half']) {
   test(`${example}: renders and supports value, validation and reset APIs`, async ({ page }) => {
     const errors = [];
-    page.on('pageerror', error => errors.push(error.message));
+    page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`/uitest/${example}.html`);
     await expect.poll(async () => errors.length ? errors.join('\n') : page.evaluate(() => window.formBuilder ? 'ready' : 'waiting')).toBe('ready');
     expect(await page.locator('.daracl-form').count()).toBeGreaterThan(0);
@@ -23,7 +23,7 @@ for (const example of ['basic', 'renderer', 'selectbox-multi', 'sub-group', 'tab
 
 test('basic example fits a narrow screen and its value controls work', async ({ page }) => {
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/uitest/basic.html');
   await page.waitForFunction(() => window.formBuilder);
   await page.setViewportSize({ width: 1600, height: 900 });
@@ -44,11 +44,11 @@ test('basic example fits a narrow screen and its value controls work', async ({ 
     const firstRadio = addressRow.querySelector('input[type="radio"]');
     return {
       pageFits: document.documentElement.scrollWidth <= window.innerWidth,
-      labelsFit: [...document.querySelectorAll('#formArea .df-label-text')].every(item => item.scrollWidth <= item.clientWidth + 1),
+      labelsFit: [...document.querySelectorAll('#formArea .df-label-text')].every((item) => item.scrollWidth <= item.clientWidth + 1),
       addressUsesLegacyWidth: !addressRow.querySelector('.df-row.df-horizontal').classList.contains('df-equal-child-width'),
       addressLabelAboveRadio: label.getBoundingClientRect().top <= firstRadio.getBoundingClientRect().top,
       addressDescription: addressRow.querySelector('.df-description')?.textContent,
-      addressButtonHasNoLabel: ![...addressRow.querySelectorAll('.df-label-text')].some(item => item.textContent.trim() === '버튼'),
+      addressButtonHasNoLabel: ![...addressRow.querySelectorAll('.df-label-text')].some((item) => item.textContent.trim() === '버튼'),
     };
   });
   expect(layout).toEqual({
@@ -70,13 +70,13 @@ test('basic example fits a narrow screen and its value controls work', async ({ 
 
 test('example catalog searches and previews form examples', async ({ page }) => {
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/uitest/index.html');
   await expect(page.locator('#fileList a')).toHaveCount(8);
   await expect(page.locator('#currentFile')).toHaveText('basic.html');
-  await expect.poll(() => page.locator('#exampleFrame').evaluate(frame => frame.contentWindow?.formBuilder ? 'ready' : 'waiting')).toBe('ready');
-  expect(await page.locator('#exampleFrame').evaluate(frame => frame.contentDocument.querySelector('.example-topbar'))).toBeNull();
-  const previewLayout = await page.locator('#exampleFrame').evaluate(frame => {
+  await expect.poll(() => page.locator('#exampleFrame').evaluate((frame) => frame.contentWindow?.formBuilder ? 'ready' : 'waiting')).toBe('ready');
+  expect(await page.locator('#exampleFrame').evaluate((frame) => frame.contentDocument.querySelector('.example-topbar'))).toBeNull();
+  const previewLayout = await page.locator('#exampleFrame').evaluate((frame) => {
     const example = frame.contentDocument;
     return {
       headerHeight: example.querySelector('.example-shell').getBoundingClientRect().height,
@@ -91,9 +91,9 @@ test('example catalog searches and previews form examples', async ({ page }) => 
   await page.locator('#fileList a').click();
   await expect(page.locator('#currentFile')).toHaveText('radio-half.html');
   await expect(page.locator('#openPage')).toHaveAttribute('href', /radio-half\.html$/);
-  await expect.poll(() => page.locator('#exampleFrame').evaluate(frame => frame.contentWindow?.location.pathname)).toBe('/uitest/radio-half.html');
+  await expect.poll(() => page.locator('#exampleFrame').evaluate((frame) => frame.contentWindow?.location.pathname)).toBe('/uitest/radio-half.html');
   await page.locator('#reload').click();
-  await expect.poll(() => page.locator('#exampleFrame').evaluate(frame => frame.contentWindow?.formBuilder ? 'ready' : 'waiting')).toBe('ready');
+  await expect.poll(() => page.locator('#exampleFrame').evaluate((frame) => frame.contentWindow?.formBuilder ? 'ready' : 'waiting')).toBe('ready');
 
   await page.setViewportSize({ width: 390, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -104,7 +104,7 @@ test('radio-half example splits two radio fields equally and returns both select
   await page.goto('/uitest/radio-half.html');
   await expect(page.locator('#formArea .df-equal-child-width > .df-form-group')).toHaveCount(2);
 
-  const bounds = await page.locator('#formArea .df-equal-child-width > .df-form-group').evaluateAll(items => items.map(item => {
+  const bounds = await page.locator('#formArea .df-equal-child-width > .df-form-group').evaluateAll((items) => items.map((item) => {
     const rect = item.getBoundingClientRect();
     return { x: rect.x, y: rect.y, width: rect.width };
   }));
@@ -119,9 +119,9 @@ test('radio-half example splits two radio fields equally and returns both select
   await expect(page.locator('#result')).toContainText('courier');
 
   await page.setViewportSize({ width: 390, height: 900 });
-  const mobile = await page.locator('#formArea .df-equal-child-width > .df-form-group').evaluateAll(items => ({
-    rows: items.map(item => item.getBoundingClientRect().y),
-    labelsFit: items.every(item => {
+  const mobile = await page.locator('#formArea .df-equal-child-width > .df-form-group').evaluateAll((items) => ({
+    rows: items.map((item) => item.getBoundingClientRect().y),
+    labelsFit: items.every((item) => {
       const text = item.querySelector('.df-label-text');
       return text.scrollWidth <= text.clientWidth + 1;
     }),

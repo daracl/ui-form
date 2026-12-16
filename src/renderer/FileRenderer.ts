@@ -1,11 +1,11 @@
-import { FileInfo, FileRendererOptions, FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { resetRowElementStyleClass, invalidMessage } from "@/util/validUtils";
+import type { FileInfo, FileRendererOptions, FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
+import { isArray } from "@daracl/core/utils";
+import { customChangeEventCall } from "@/event/renderEvents";
 import { fileValidator } from "@/rule/fileValidator";
 import Language from "@/util/Language";
-import { customChangeEventCall } from "@/event/renderEvents";
-import { DaraForm } from "@/DaraForm";
-import { isArray } from "@daracl/core/utils";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class FileRenderer extends Renderer {
   private element: HTMLInputElement;
@@ -72,8 +72,8 @@ export default class FileRenderer extends Renderer {
       const files = (e.target as HTMLInputElement)?.files;
 
       if (files) {
-        let fileList = [];
-        for (let item of files) {
+        const fileList = [];
+        for (const item of files) {
           fileList.push(item);
         }
         this.addFiles(fileList);
@@ -125,14 +125,14 @@ export default class FileRenderer extends Renderer {
     const allowDuplicate = this.fileOptions.allowDuplicate === true;
     const existingFiles = new Set(this.fileList.map((file) => JSON.stringify([file[this.fileNameKey], file.fileSize])));
 
-    for (let item of files) {
+    for (const item of files) {
       const fileKey = JSON.stringify([item.name, item.size]);
       if (!allowDuplicate && existingFiles.has(fileKey)) continue;
       existingFiles.add(fileKey);
       this.fileSeq += 1;
       this.uploadFiles[this.fileSeq] = item;
 
-      let newFileInfo = {
+      const newFileInfo = {
         fileName: item.name,
         [this.fileNameKey]: item.name,
         $seq: this.fileSeq,
@@ -161,7 +161,7 @@ export default class FileRenderer extends Renderer {
         row.className = "df-file-item";
         row.dataset.seq = String(file.$seq);
         const download = document.createElement("span");
-        const canDownload = this.fileOptions.downloadable !== false && (file[this.fileIdKey] !== undefined && file[this.fileIdKey] !== null || this.getDownloadUrl(file.url) !== null || Boolean(this.field.fileDownload));
+        const canDownload = this.fileOptions.downloadable !== false && ((file[this.fileIdKey] !== undefined && file[this.fileIdKey] !== null) || this.getDownloadUrl(file.url) !== null || Boolean(this.field.fileDownload));
         download.className = `df-file-icon ${canDownload ? "df-file-download" : "df-empty-icon"}`;
         const remove = document.createElement("span");
         remove.className = "df-file-icon df-file-remove";
@@ -192,31 +192,30 @@ export default class FileRenderer extends Renderer {
    * @param fileListElement
    */
   private downloadFileEvent(ele: Element) {
-      ele.addEventListener("click", (evt: Event) => {
-        const fileItemElement = (evt.target as Element).closest(".df-file-item");
+    ele.addEventListener("click", (evt: Event) => {
+      const fileItemElement = (evt.target as Element).closest(".df-file-item");
 
-        if (fileItemElement) {
-          const attrSeq = fileItemElement.getAttribute("data-seq");
-          if (attrSeq) {
-            const seq = parseInt(attrSeq, 10);
-            const idx = this.fileList.findIndex((v) => v.$seq === seq);
+      if (fileItemElement) {
+        const attrSeq = fileItemElement.getAttribute("data-seq");
+        if (attrSeq) {
+          const seq = parseInt(attrSeq, 10);
+          const idx = this.fileList.findIndex((v) => v.$seq === seq);
 
-            const item = this.fileList[idx];
-            if (!item) return;
+          const item = this.fileList[idx];
+          if (!item) return;
 
-            const downloadUrl = this.getDownloadUrl(item.url);
-            if (downloadUrl) {
-              location.href = downloadUrl;
-              return;
-            }
+          const downloadUrl = this.getDownloadUrl(item.url);
+          if (downloadUrl) {
+            location.href = downloadUrl;
+            return;
+          }
 
-            if (this.field.fileDownload) {
-              this.field.fileDownload.call(null, { file: item, field: this.field });
-              return;
-            }
+          if (this.field.fileDownload) {
+            this.field.fileDownload.call(null, { file: item, field: this.field });
           }
         }
-      });
+      }
+    });
   }
 
   /**
@@ -226,32 +225,32 @@ export default class FileRenderer extends Renderer {
    * @param fileListElement
    */
   private removeFileEvent(ele: Element) {
-      ele.addEventListener("click", (evt: Event) => {
-        if (this.disabled) return;
-        const fileItemElement = (evt.target as Element).closest(".df-file-item");
+    ele.addEventListener("click", (evt: Event) => {
+      if (this.disabled) return;
+      const fileItemElement = (evt.target as Element).closest(".df-file-item");
 
-        if (fileItemElement) {
-          const attrSeq = fileItemElement.getAttribute("data-seq");
-          if (attrSeq) {
-            const seq = parseInt(attrSeq, 10);
-            const removeIdx = this.fileList.findIndex((v) => v.$seq === seq);
+      if (fileItemElement) {
+        const attrSeq = fileItemElement.getAttribute("data-seq");
+        if (attrSeq) {
+          const seq = parseInt(attrSeq, 10);
+          const removeIdx = this.fileList.findIndex((v) => v.$seq === seq);
 
-            const removeItem = this.fileList[removeIdx];
-            if (!removeItem || (this.field.onRemove ?? this.fileOptions.onRemove)?.(removeItem) === false) return;
+          const removeItem = this.fileList[removeIdx];
+          if (!removeItem || (this.field.onRemove ?? this.fileOptions.onRemove)?.(removeItem) === false) return;
 
-            this.fileList.splice(removeIdx, 1);
-            delete this.uploadFiles[seq];
-            fileItemElement.remove();
+          this.fileList.splice(removeIdx, 1);
+          delete this.uploadFiles[seq];
+          fileItemElement.remove();
 
-            const fileId = removeItem[this.fileIdKey];
-            if (typeof fileId === "string" || typeof fileId === "number") {
-              this.removeIds.push(fileId);
-            }
-            customChangeEventCall(this.field, evt, this, this.getValue());
+          const fileId = removeItem[this.fileIdKey];
+          if (typeof fileId === "string" || typeof fileId === "number") {
+            this.removeIds.push(fileId);
           }
+          customChangeEventCall(this.field, evt, this, this.getValue());
         }
-        this.valid();
-      });
+      }
+      this.valid();
+    });
   }
 
   getValue() {
@@ -265,7 +264,7 @@ export default class FileRenderer extends Renderer {
     this.fileList = [];
     this.uploadFiles = {};
     this.removeIds = [];
-    for (let file of value) {
+    for (const file of value) {
       this.fileList.push({ ...file, $seq: this.fileSeq += 1 });
     }
 

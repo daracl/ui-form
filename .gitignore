@@ -2,6 +2,9 @@
 .DS_Store
 /node_modules
 
+# 패키지 관리자는 pnpm 이다(pnpm-lock.yaml 만 커밋한다)
+package-lock.json
+
 
 
 dist.zip

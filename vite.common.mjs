@@ -6,7 +6,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 export const MODULE_NAME = 'daracl.form';
 export const topBanner = `/*! ${pkg.name} v${pkg.version} | Copyright 2023-${new Date().getUTCFullYear()} darainfo | ${pkg.license} */`;
 export const createAssetFileNames = (isProd) => (asset) =>
-  asset.names.some(name => name.endsWith('.css'))
+  asset.names.some((name) => name.endsWith('.css'))
     ? `${MODULE_NAME}${isProd ? '.min' : ''}.[ext]`
     : 'assets/[name].[ext]';
 
@@ -20,7 +20,9 @@ export const commonConfig = {
   css: { preprocessorOptions: { scss: { api: 'modern' } } },
   define: { APP_VERSION: JSON.stringify(pkg.version) },
   server: {
-    host: '127.0.0.1', port: 5501, open: '/uitest/examples.html',
+    host: '127.0.0.1',
+    port: 5501,
+    open: '/uitest/examples.html',
     fs: { strict: true, allow: [root] },
   },
   preview: { host: '127.0.0.1' },

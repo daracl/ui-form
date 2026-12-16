@@ -1,16 +1,17 @@
-import { FormOptions, FormOptionsInput } from "@t/FormOptions";
-import { FormField, FormFieldInput } from "@t/FormField";
-import * as utils from "./util/utils";
-import { ValidResult } from "@t/ValidResult";
-import { Message } from "@t/Message";
-import Language from "./util/Language";
-import { stringValidator } from "./rule/stringValidator";
+import type { FormField, FormFieldInput } from "@t/FormField";
+import type { FormOptionsInput } from "@t/FormOptions";
+import type { Message } from "@t/Message";
+import type { ValidResult } from "@t/ValidResult";
+import type { FORM_MODE } from "./constants";
+import FieldInfoMap from "@/FieldInfoMap";
+import { FILE_REMOVE_IDS_SUFFIX } from "./constants";
+import { initFormOptions, normalizeFields, setDefaultOptions } from "./defaultOption";
+import FormTemplate from "./FormTemplate";
 import { numberValidator } from "./rule/numberValidator";
 import { regexpValidator } from "./rule/regexpValidator";
-import FieldInfoMap from "@/FieldInfoMap";
-import FormTemplate from "./FormTemplate";
-import { FORM_MODE, FILE_REMOVE_IDS_SUFFIX } from "./constants";
-import { initFormOptions, normalizeFields, setDefaultOptions } from "./defaultOption";
+import { stringValidator } from "./rule/stringValidator";
+import Language from "./util/Language";
+import * as utils from "./util/utils";
 
 declare const APP_VERSION: string;
 
@@ -128,7 +129,7 @@ export class DaraForm {
 
   private createForm(fields: FormField[]) {
     this.fieldInfoMap = new FieldInfoMap(this.selector, this);
-    //this.formElement.innerHTML = "";
+    // this.formElement.innerHTML = "";
     this.formTemplate = new FormTemplate(this, this.formElement, this.fieldInfoMap);
 
     if (this.options.autoCreate === false) {
@@ -483,7 +484,7 @@ export class DaraForm {
     for (const fieldKey in fieldMap) {
       const fieldInfo = fieldMap[fieldKey];
 
-      let fieldValid = this.fieldInfoMap.getFieldValidation(fieldInfo, autoFocusFlag);
+      const fieldValid = this.fieldInfoMap.getFieldValidation(fieldInfo, autoFocusFlag);
 
       if (fieldValid !== true) {
         autoFocusFlag = false;
@@ -605,12 +606,12 @@ export class DaraForm {
       return numberValidator(value, field);
     },
     regexp: (value: string, field: FormField) => {
-      let result: ValidResult = { name: field.name, constraint: [] };
+      const result: ValidResult = { name: field.name, constraint: [] };
       return regexpValidator(value, field, result);
     },
   };
 
-  public static instance(ele: Element | String) {
+  public static instance(ele: Element | string) {
     const element = utils.isString(ele) ? document.querySelector(ele) : ele as Element;
     if (!element) return undefined;
     let selector = element.getAttribute(SEQ_ATTR_KEY);
@@ -621,6 +622,7 @@ export class DaraForm {
     }
     return selector ? allInstance[selector] : undefined;
   }
+
   /**
    * 모든 field 얻기
    */

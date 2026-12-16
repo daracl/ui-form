@@ -1,9 +1,9 @@
-import { FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
-import { DaraForm } from "@/DaraForm";
-import * as utils from "@/util/utils";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { stringValidator } from "@/rule/stringValidator";
+import * as utils from "@/util/utils";
+import { invalidMessage, resetRowElementStyleClass } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class CustomRenderer extends Renderer {
   private customFunction;

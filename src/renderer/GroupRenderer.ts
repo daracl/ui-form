@@ -1,6 +1,6 @@
-import { FormField } from "@t/FormField";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { Renderer } from "./Renderer";
-import { DaraForm } from "@/DaraForm";
 
 export default class GroupRenderer extends Renderer {
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -34,7 +34,7 @@ export default class GroupRenderer extends Renderer {
   }
 
   public addChildField(element: Element) {
-    let addContainer = this.rowElement.querySelector(".df-field-container");
+    const addContainer = this.rowElement.querySelector(".df-field-container");
 
     if (addContainer) {
       addContainer.append(element);

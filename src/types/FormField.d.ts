@@ -1,6 +1,6 @@
-import { DaraForm } from "@/DaraForm";
-import { RENDER_TYPE, REGEXP_TYPE, TEXT_ALIGN_TYPE, FIELD_POSITION, OrientationType } from "@/constants";
-import { Renderer } from "@/renderer/Renderer";
+import type { FIELD_POSITION, OrientationType, REGEXP_TYPE, RENDER_TYPE, TEXT_ALIGN_TYPE } from "@/constants";
+import type { DaraForm } from "@/DaraForm";
+import type { Renderer } from "@/renderer/Renderer";
 
 export interface OptionCallback {
   (...params: any[]): any;
@@ -99,12 +99,12 @@ export interface FormField {
   descriptionStyle?: string;
   placeholder?: string; // input , textarea 문구
   orientation?: OrientationType; // children에 사용
-  required?: boolean; //true // 필수 여부
+  required?: boolean; // true // 필수 여부
   regexpType?: REGEXP_TYPE; // 정규식 타입
   rule?: {
     // 규칙
     minLength?: number; // 3
-    maxLength?: number; //100
+    maxLength?: number; // 100
     minimum?: number;
     exclusiveMinimum?: boolean;
     maximum?: number;
@@ -149,7 +149,7 @@ export interface FormField {
   $key: string; // 내부 key
   $value: string; // 내부 사용 value
   $parent: FormField;
-  $tabForm?: DaraForm; //tab 일경우 폼 정보
+  $tabForm?: DaraForm; // tab 일경우 폼 정보
   $validName: string; //
 }
 

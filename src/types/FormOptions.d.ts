@@ -1,5 +1,5 @@
-import { FORM_MODE, TEXT_ALIGN_TYPE } from "@/constants";
-import { FormField, FormFieldInput, OptionCallback } from "./FormField";
+import type { FormField, FormFieldInput, OptionCallback } from "./FormField";
+import type { FORM_MODE } from "@/constants";
 
 /**
  * form options
@@ -72,18 +72,18 @@ export interface FormOptions {
    * true or false
    */
   autoFocus?: boolean; //  default true
-  notValidMessage?: string; //'This value is not valid'
+  notValidMessage?: string; // 'This value is not valid'
   onMounted?: OptionCallback;
   mode?: FORM_MODE;
   message?: {
     required: string; // '{name} 필수 입력사항입니다.'
     string: {
-      minLength: string; //'{size} 글자 이상 입력해야합니다.'
-      maxLength: string; //'{size} 글자 이상 입력할 수 없습니다.'
+      minLength: string; // '{size} 글자 이상 입력해야합니다.'
+      maxLength: string; // '{size} 글자 이상 입력할 수 없습니다.'
     };
     number: {
-      min: string; //'{size} 보다 커야 합니다'
-      max: string; //'{size} 보다 커야 합니다'
+      min: string; // '{size} 보다 커야 합니다'
+      max: string; // '{size} 보다 커야 합니다'
     };
     type: {
       message: string; // '{type} 유효하지 않습니다.'

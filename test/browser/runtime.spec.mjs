@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/test/browser/fixture.html');
@@ -10,7 +10,7 @@ test('native submit is prevented by default and can be enabled, with listener re
     const element = document.querySelector('#form');
     window.submitStates = [];
     window.form = window.DaraForm.create(element, { fields: [{ name: 'name', label: 'Name' }] });
-    element.addEventListener('submit', event => {
+    element.addEventListener('submit', (event) => {
       window.submitStates.push(event.defaultPrevented);
       event.preventDefault();
     });
@@ -67,7 +67,7 @@ test('setFields replaces rendered fields and removes stale values', async ({ pag
     form.setFieldValue('old', 'obsolete');
     form.getValue();
     form.setFields([undefined, { name: 'new', label: 'New' }]);
-    return { values: form.getValue(), inputs: Array.from(document.querySelectorAll('#form input'), input => input.name), fields: form.getFields().map(field => field.name) };
+    return { values: form.getValue(), inputs: Array.from(document.querySelectorAll('#form input'), (input) => input.name), fields: form.getFields().map((field) => field.name) };
   });
   expect(result).toEqual({ values: { new: '' }, inputs: ['df_new'], fields: ['new'] });
 });
@@ -108,7 +108,7 @@ test('date selection calls the configured callback and stores the selected value
   const result = await page.evaluate(() => {
     const selected = [];
     const form = window.DaraForm.create(document.querySelector('#form'), { fields: [
-      { name: 'date', label: 'Date', renderType: 'date', rendererOptions: { onSelect: value => selected.push(value) } },
+      { name: 'date', label: 'Date', renderType: 'date', rendererOptions: { onSelect: (value) => selected.push(value) } },
     ] });
     form.getField('date').rendererOptions.onSelect('2026-10-29', new Event('change'));
     return { selected, value: form.getValue().date };
@@ -140,7 +140,6 @@ test('instance lookup, subscriptions and destroy preserve independent form lifec
   expect(result.replaced).toBe(true);
 });
 
-
 test('tabs switch, retain panel values and reset defaults', async ({ page }) => {
   await page.evaluate(() => {
     window.form = window.DaraForm.create(document.querySelector('#form'), { fields: [
@@ -165,8 +164,8 @@ test('file uploads serialize and reset without retaining removed files', async (
   });
   await page.locator('input[type=file]').setInputFiles({ name: 'sample.txt', mimeType: 'text/plain', buffer: Buffer.from('sample') });
   const uploaded = await page.evaluate(() => ({
-    names: window.form.getValue().file.map(file => file.name),
-    data: window.form.getFormDataValue().getAll('file').map(file => file.name),
+    names: window.form.getValue().file.map((file) => file.name),
+    data: window.form.getFormDataValue().getAll('file').map((file) => file.name),
   }));
   expect(uploaded).toEqual({ names: ['sample.txt'], data: ['sample.txt'] });
   await page.evaluate(() => window.form.resetForm());
@@ -188,12 +187,13 @@ test('conditional visibility and disabled inputs react to field changes', async 
 });
 
 for (const file of ['index.js', 'index.min.js', 'daracl.form.umd.js', 'daracl.form.min.umd.js']) {
-  test(file + ': built package creates sparse forms and replaces fields', async ({ page }) => {
-    if (file.includes('.umd.')) await page.addScriptTag({ url: '/dist/' + file });
-    const result = await page.evaluate(async file => {
-      const Form = file.includes('.umd.') ? window.Daracl.form : (await import('/dist/' + file)).DaraForm;
+  test(`${file}: built package creates sparse forms and replaces fields`, async ({ page }) => {
+    if (file.includes('.umd.')) await page.addScriptTag({ url: `/dist/${file}` });
+    const result = await page.evaluate(async (file) => {
+      const Form = file.includes('.umd.') ? window.Daracl.form : (await import(`/dist/${file}`)).DaraForm;
       const form = Form.create(document.querySelector('#form'), { fields: [
-        { name: 'hidden', renderType: 'hidden', defaultValue: 'saved' }, , undefined,
+        { name: 'hidden', renderType: 'hidden', defaultValue: 'saved' }, ,
+        undefined,
         { name: 'choice', label: 'Choice', renderType: 'checkbox', listItem: { list: [{ label: 'Zero', value: 0 }] } },
       ] });
       const original = form.getValue().hidden;

@@ -1,6 +1,6 @@
-import { FormField } from "@t/FormField";
+import type { FormField } from "@t/FormField";
 
-import { Renderer } from "../renderer/Renderer";
+import type { Renderer } from "../renderer/Renderer";
 import { RENDERER_TEMPLATE } from "../constants";
 import * as utils from "./utils";
 

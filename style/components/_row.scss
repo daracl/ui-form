@@ -58,7 +58,7 @@
       }
     }
 
-    @include rowFlex();
+    @include rowFlex;
   }
 
   @each $size in $sizes {
@@ -68,6 +68,7 @@
       flex-basis: $size;
       -webkit-box-flex: 0;
       -ms-flex: 0 0 $size;
+      // stylelint-disable-next-line declaration-block-no-shorthand-property-overrides -- 위의 flex-basis 는 구형 브라우저용 fallback(같은 값)
       flex: 0 0 $size;
       max-width: $size;
     }

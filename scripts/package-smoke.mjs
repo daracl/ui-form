@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { buildSync } from 'esbuild';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -12,8 +12,12 @@ for (const name of ['index.cjs', 'index.min.cjs']) {
 }
 for (const name of ['index.js', 'index.min.js']) {
   const { outputFiles } = buildSync({
-    absWorkingDir: root, entryPoints: [`dist/${name}`], bundle: true,
-    platform: 'node', format: 'cjs', write: false,
+    absWorkingDir: root,
+    entryPoints: [`dist/${name}`],
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    write: false,
     external: ['@daracl/core/utils', '@daracl/datetimepicker'],
   });
   const sandbox = { module: { exports: {} }, require };

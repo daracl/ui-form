@@ -1,7 +1,7 @@
-const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildSync } = require('esbuild');
 const Module = require('node:module');
+const { test } = require('node:test');
+const { buildSync } = require('esbuild');
 
 function loadOptions() {
   const output = buildSync({ entryPoints: ['src/defaultOption.ts'], bundle: true, platform: 'node', format: 'cjs', write: false }).outputFiles[0].text;
@@ -16,8 +16,8 @@ test('sparse and null field slots are omitted recursively after core merging', (
   const { initFormOptions } = loadOptions();
   const input = { fields: [{ name: 'first' }, , undefined, null, { name: 'group', children: [{ name: 'child' }, , null] }] };
   const result = initFormOptions(input);
-  assert.deepEqual(result.fields.map(field => field.name), ['first', 'group']);
-  assert.deepEqual(result.fields[1].children.map(field => field.name), ['child']);
+  assert.deepEqual(result.fields.map((field) => field.name), ['first', 'group']);
+  assert.deepEqual(result.fields[1].children.map((field) => field.name), ['child']);
   assert.equal(input.fields.length, 5);
   assert.equal(1 in input.fields, false);
   assert.equal(input.fields[4].children.length, 3);
@@ -37,6 +37,6 @@ test('normalization keeps ordinary option data and isolates separate forms', () 
 test('default field lists and explicit null field lists are normalized', () => {
   const { initFormOptions, setDefaultOptions } = loadOptions();
   setDefaultOptions({ fields: [undefined, { name: 'default' }] });
-  assert.deepEqual(initFormOptions({}).fields.map(field => field.name), ['default']);
+  assert.deepEqual(initFormOptions({}).fields.map((field) => field.name), ['default']);
   assert.deepEqual(initFormOptions({ fields: null }).fields, []);
 });

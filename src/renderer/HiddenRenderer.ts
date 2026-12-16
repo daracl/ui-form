@@ -1,6 +1,6 @@
-import { FormField } from "@t/FormField";
+import type { FormField } from "@t/FormField";
+import type { DaraForm } from "@/DaraForm";
 import { Renderer } from "./Renderer";
-import { DaraForm } from "@/DaraForm";
 
 export default class HiddenRenderer extends Renderer {
   constructor(field: FormField, rowElement: HTMLElement, daraForm: DaraForm) {
@@ -27,7 +27,7 @@ export default class HiddenRenderer extends Renderer {
   }
 
   getElement() {
-    return;
+
   }
 
   valid(): any {

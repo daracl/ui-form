@@ -1,12 +1,15 @@
-const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { buildSync } = require('esbuild');
 const Module = require('node:module');
+const { test } = require('node:test');
+const { buildSync } = require('esbuild');
 
 // Compile the actual adapter while resolving core from the installed package.
 const output = buildSync({
-  entryPoints: ['src/util/utils.ts'], bundle: true, platform: 'node',
-  format: 'cjs', write: false,
+  entryPoints: ['src/util/utils.ts'],
+  bundle: true,
+  platform: 'node',
+  format: 'cjs',
+  write: false,
 }).outputFiles[0].text;
 const compiled = new Module(__filename, module);
 compiled.filename = __filename;

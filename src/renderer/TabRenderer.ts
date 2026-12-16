@@ -1,12 +1,11 @@
-import { FieldStyle, FormField } from "@t/FormField";
-import { Renderer } from "./Renderer";
-import { invalidMessage } from "@/util/validUtils";
-import { stringValidator } from "@/rule/stringValidator";
+import type { FieldStyle, FormField } from "@t/FormField";
+import type { FormOptions } from "@t/FormOptions";
 import { DaraForm } from "@/DaraForm";
 import FormTemplate from "@/FormTemplate";
 import { resolveFieldStyle } from "@/util/styleUtils";
-import { FormOptions } from "@t/FormOptions";
 import * as utils from "@/util/utils";
+import { invalidMessage } from "@/util/validUtils";
+import { Renderer } from "./Renderer";
 
 export default class TabRenderer extends Renderer {
   private customFunction;
@@ -51,7 +50,7 @@ export default class TabRenderer extends Renderer {
     if (!tabItem) return;
 
     if (!tabItem.classList.contains("active")) {
-      for (let item of tabItem?.parentElement?.children ?? []) {
+      for (const item of tabItem?.parentElement?.children ?? []) {
         item.classList.remove("active");
       }
       tabItem.classList.add("active");
@@ -60,7 +59,7 @@ export default class TabRenderer extends Renderer {
     const tabPanel = this.rowElement.querySelector(`[tab-panel-id="${tabId}"]`);
 
     if (!tabPanel?.classList.contains("active")) {
-      for (let item of tabPanel?.parentElement?.children ?? []) {
+      for (const item of tabPanel?.parentElement?.children ?? []) {
         item.classList.remove("active");
       }
 
@@ -93,8 +92,8 @@ export default class TabRenderer extends Renderer {
 
     const fieldContainerElement = this.rowElement.querySelector(".df-field-container") as HTMLElement;
 
-    //tab 이벤트 처리 할것.
-    let fieldStyle = resolveFieldStyle(options, field);
+    // tab 이벤트 처리 할것.
+    const fieldStyle = resolveFieldStyle(options, field);
 
     fieldContainerElement.innerHTML = `
         <div class="df-field ">
@@ -108,16 +107,16 @@ export default class TabRenderer extends Renderer {
 
       const formOptions = this.getForm().getOptions();
 
-      let fieldStyle: FieldStyle = resolveFieldStyle(formOptions, field, null, formTemplate.isLabelHide(field));
+      const fieldStyle: FieldStyle = resolveFieldStyle(formOptions, field, null, formTemplate.isLabelHide(field));
 
       for (const childField of field.children) {
         childField.$parent = field;
         formTemplate.addRowFieldInfo(childField);
-        let id = childField.$key;
+        const id = childField.$key;
 
-        let tabTemplate = `<span class="df-tab-item ${firstFlag ? "active" : ""}" data-tab-id="${id}"><a href="javascript:;">${childField.label}</a></span>`;
+        const tabTemplate = `<span class="df-tab-item ${firstFlag ? "active" : ""}" data-tab-id="${id}"><a href="javascript:;">${childField.label}</a></span>`;
 
-        let tabBodyTemplate = `<div class="df-tab-panel ${firstFlag ? "active" : ""}" tab-panel-id="${id}">${Renderer.getDescriptionTemplate(childField)}
+        const tabBodyTemplate = `<div class="df-tab-panel ${firstFlag ? "active" : ""}" tab-panel-id="${id}">${Renderer.getDescriptionTemplate(childField)}
           <div class="df-tab-group"></div>
         </div>`;
 
@@ -133,7 +132,7 @@ export default class TabRenderer extends Renderer {
           fieldContainerElement.querySelector(".df-tab-body")?.appendChild(tabBodyElement);
 
           if (childField.children) {
-            let tabFormOptions = {
+            const tabFormOptions = {
               style: {
                 width: formOptions.style?.width ?? "100%",
                 labelWidth: formOptions.style?.labelWidth ?? 3,
@@ -164,16 +163,16 @@ export default class TabRenderer extends Renderer {
       return (this.customFunction.getValue as any).call(this, this.field, this.rowElement);
     }
 
-    let allTabValue = {} as any;
+    const allTabValue = {} as any;
 
-    let useTypeValue = this.getForm().getOptions().useTypeValue;
+    const useTypeValue = this.getForm().getOptions().useTypeValue;
 
     for (const childField of this.field.children ?? []) {
       const childFieldValue = childField.$tabForm?.getValue(false);
       if (useTypeValue) {
         allTabValue[childField.$validName] = childFieldValue;
       } else {
-        for (let [key, value] of Object.entries(childFieldValue ?? {})) {
+        for (const [key, value] of Object.entries(childFieldValue ?? {})) {
           allTabValue[key] = value;
         }
       }
@@ -183,7 +182,7 @@ export default class TabRenderer extends Renderer {
 
   setValue(value: any): void {
     for (const childField of this.field.children ?? []) {
-      let tabChildValue = value[childField.$validName];
+      const tabChildValue = value[childField.$validName];
 
       if (tabChildValue) {
         childField.$tabForm?.setValue(tabChildValue);
@@ -219,7 +218,7 @@ export default class TabRenderer extends Renderer {
         const firstItem = validResult[0];
 
         if (firstItem.message) {
-          firstItem.message = "[" + this.field.label + "] " + firstItem.message;
+          firstItem.message = `[${this.field.label}] ${firstItem.message}`;
 
           return firstItem;
         }

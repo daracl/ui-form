@@ -1,5 +1,5 @@
-import { FormOptions, FormOptionsInput } from "./types/FormOptions";
 import type { FormField } from "./types/FormField";
+import type { FormOptions, FormOptionsInput } from "./types/FormOptions";
 import { merge } from "./util/utils";
 
 export function initFormOptions(options: FormOptionsInput): FormOptions {

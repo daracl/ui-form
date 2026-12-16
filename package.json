@@ -1,6 +1,6 @@
 {
   "name": "@daracl/form",
-  "version": "0.0.31",
+  "version": "0.0.32",
   "sideEffects": false,
   "description": "Daracl form validation ",
   "author": {
@@ -47,14 +47,6 @@
     "dist",
     "style"
   ],
-  "prettier": {
-    "printWidth": 256,
-    "useTabs": false,
-    "tabWidth": 2,
-    "bracketSpacing": true,
-    "semi": true,
-    "singleQuote": false
-  },
   "editor.formatOnSave": true,
   "[javascript]": {
     "editor.formatOnSave": false
@@ -71,13 +63,15 @@
   "devDependencies": {
     "@daracl/core": "^0.0.15",
     "@daracl/datetimepicker": "^0.0.19",
+    "@daracl/lint-config": "0.0.7",
     "@daracl/toast": "^0.0.10",
     "@playwright/test": "^1.55.1",
     "@types/node": "^24.0.0",
     "esbuild": "^0.28.2",
-    "prettier": "^2.8.8",
+    "eslint": "10.6.0",
     "rollup": "^4.66.0",
     "sass": "^1.107.0",
+    "stylelint": "18.2.0",
     "typedoc": "^0.28.20",
     "typescript": "5.6.3",
     "vite": "~7.3.8"
@@ -86,32 +80,32 @@
     "build": "node scripts/build.mjs",
     "build:umd": "node scripts/build.mjs umd",
     "build:escjs": "node scripts/build.mjs es",
-    "mergenclean": "npm run copy-dts && npm run build:tsc && npm run copy-unmin && npm run clean:unmin && npm run copy-html",
+    "mergenclean": "pnpm run copy-dts && pnpm run build:tsc && pnpm run copy-unmin && pnpm run clean:unmin && pnpm run copy-html",
     "build:tsc": "tsc --emitDeclarationOnly",
     "dev": "vite",
     "preview": "vite preview",
     "docs:gen": "typedoc --tsconfig tsconfig.doc.json",
-    "dts:gen": "npm run build:tsc",
+    "dts:gen": "pnpm run build:tsc",
     "test": "node --test test/*.test.cjs",
     "pwtest": "playwright test",
     "clean:unmin": "node scripts/build-files.mjs clean-unmin",
     "copy-html": "node scripts/build-files.mjs html",
     "copy-unmin": "node scripts/build-files.mjs unmin",
     "copy-dts": "node scripts/build-files.mjs dts",
-    "prepublishOnly": "npm run build",
-    "start": "npm run dev",
+    "prepublishOnly": "pnpm run build",
+    "start": "pnpm run dev",
     "typecheck": "tsc --noEmit",
-    "verify": "npm run typecheck && npm test && npm run build && npm run test:package",
+    "lint": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\"",
+    "lint:fix": "pnpm run --parallel --no-bail \"/^lint:(code|styles)$/\" --fix",
+    "lint:code": "eslint .",
+    "lint:styles": "stylelint \"style/**/*.scss\"",
+    "verify": "pnpm run typecheck && pnpm test && pnpm run build && pnpm run test:package",
     "test:package": "node scripts/package-smoke.mjs",
-    "audit:security": "npm audit --omit=dev",
-    "audit:security:all": "npm audit"
+    "audit:security": "pnpm audit --prod",
+    "audit:security:all": "pnpm audit"
   },
+  "packageManager": "pnpm@12.28.0",
   "engines": {
-    "node": ">=22.12.0",
-    "npm": ">=10"
-  },
-  "overrides": {
-    "@daracl/core": "$@daracl/core",
-    "esbuild": "$esbuild"
+    "node": ">=22.12.0"
   }
 }
